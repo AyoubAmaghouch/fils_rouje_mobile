@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin - Gestion de Freelances</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #1f2937; }
+    aside { position: fixed; inset: 0 auto 0 0; width: 220px; padding: 24px 16px; background: #17202a; color: white; }
+    aside a { display: block; margin: 8px 0; padding: 10px 12px; color: white; text-decoration: none; border-radius: 6px; }
+    main { margin-left: 220px; padding: 32px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { padding: 20px; border-radius: 10px; background: white; box-shadow: 0 2px 12px #0001; }
+    @media (max-width: 720px) {
+      aside { position: static; width: auto; }
+      main { margin: 0; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>Freelances</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Freelances</a>
+    <a href="#">Catégories</a>
+    <a href="#">Services</a>
+    <a href="#">Commandes</a>
+  </aside>
+  <main>
+    <h1>Dashboard</h1>
+    <section class="stats">
+      <article class="card"><h3>Freelances</h3><strong>Nombre</strong></article>
+      <article class="card"><h3>Catégories</h3><strong>Nombre</strong></article>
+      <article class="card"><h3>Services</h3><strong>Nombre</strong></article>
+      <article class="card"><h3>Commandes</h3><strong>Nombre</strong></article>
+    </section>
+  </main>
+</body>
+</html>

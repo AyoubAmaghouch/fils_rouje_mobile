@@ -1,0 +1,7 @@
+{
+  "name": "gestion-freelances-rapport",
+  "private": true,
+  "scripts": {
+    "build": "node concat-chapitres.js"
+  }
+}
