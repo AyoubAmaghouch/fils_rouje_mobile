@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion de Freelances — Maquette Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f6f7fb;color:#17202a}
+.layout{display:flex;min-height:100vh}aside{width:230px;background:#111827;color:#fff;padding:24px}
+aside h1{font-size:20px}aside a{display:block;color:#dbeafe;text-decoration:none;padding:10px 0}
+main{flex:1;padding:28px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px #0001}.card b{font-size:32px;color:#2563eb}
+table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden;margin-top:24px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #e5e7eb}.badge{padding:4px 10px;border-radius:99px;color:#fff;font-size:13px}
+.ok{background:#16a34a}.wait{background:#d97706}.btn{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px}
+@media(max-width:700px){.layout{flex-direction:column}aside{width:100%}main{padding:16px}table{display:block;overflow-x:auto}}
+</style></head><body><div class="layout">
+<aside><h1>Gestion de Freelances</h1><a href="#">Dashboard</a><a href="#">Freelances</a>
+<a href="#">Catégories</a><a href="#">Services</a><a href="#">Commandes</a></aside>
+<main><h2>Tableau de bord</h2>
+<div class="cards">
+<div class="card"><b>24</b><p>Freelances</p></div><div class="card"><b>8</b><p>Catégories</p></div>
+<div class="card"><b>57</b><p>Services</p></div><div class="card"><b>13</b><p>Commandes</p></div></div>
+<h3>Dernières commandes</h3>
+<table><tr><th>Service</th><th>Freelance</th><th>Montant</th><th>Statut</th><th>Action</th></tr>
+<tr><td>Logo professionnel</td><td>Yassine</td><td>500 DH</td><td><span class="badge wait">En attente</span></td><td><button class="btn">Traiter</button></td></tr>
+<tr><td>Site vitrine</td><td>Salma</td><td>2500 DH</td><td><span class="badge ok">Terminée</span></td><td><button class="btn">Voir</button></td></tr>
+<tr><td>Montage vidéo</td><td>Omar</td><td>800 DH</td><td><span class="badge wait">En cours</span></td><td><button class="btn">Traiter</button></td></tr></table>
+<p><small>Maquette Sprint 0 — données d'exemple, à brancher sur MySQL via PDO.</small></p>
+</main></div></body></html>

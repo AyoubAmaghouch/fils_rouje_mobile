@@ -1,12 +1,6 @@
 Thumbs.db
 Desktop.ini
 .DS_Store
-
 .idea/
 .vscode/
-
 *.log
-
-session1/réalisastion/assets/uploads/*
-!session1/réalisastion/assets/uploads/freelances/.gitkeep
-!session1/réalisastion/assets/uploads/services/.gitkeep

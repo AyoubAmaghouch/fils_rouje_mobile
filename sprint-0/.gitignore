@@ -1,0 +1,5 @@
+*.log
+.env
+session1/réalisastion/assets/uploads/*
+!session1/réalisastion/assets/uploads/freelances/.gitkeep
+!session1/réalisastion/assets/uploads/services/.gitkeep
