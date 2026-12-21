@@ -1,11 +1,12 @@
 # Vision produit
 
-Gestion de Freelances est une application d'administration destinée à centraliser les données des freelances, les catégories, les services proposés et les commandes.
+Pour le freelance indépendant qui veut piloter son activité sans multiplier les outils, **Gestion de Freelance** est une application web qui relie clients, missions, tâches, devis, factures et paiements dans un espace unique.
 
-## Bénéfices
+Contrairement à un simple tableur, le produit relie les documents aux clients et projets concernés, rend les échéances visibles et aide à comprendre les montants facturés, payés et restant dus.
 
-- Maintenir les profils des freelances.
-- Organiser les services par catégorie.
-- Suivre les commandes.
-- Afficher les informations dans un dashboard.
-- Garantir des relations cohérentes avec MySQL.
+## Résultats attendus
+
+- Retrouver rapidement le contexte de chaque client et mission.
+- Savoir quelles tâches et échéances nécessitent une action.
+- Suivre le cycle devis → mission → facture → paiement.
+- Réduire les oublis administratifs sans prétendre remplacer un logiciel comptable certifié.

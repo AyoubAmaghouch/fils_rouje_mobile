@@ -1,54 +1,23 @@
-# Personas - Gestion de Freelances
+# Personas
 
-## 1. Persona principal : Nadia, administratrice
+## Persona principal : Lina, freelance développeuse
 
 - **Âge :** 29 ans
-- **Rôle :** Administratrice de la plateforme.
-- **Citation :** « Je veux gérer les freelances, les services et les commandes sans perdre de temps. »
-- **Profil :** Nadia maintient les informations de la plateforme et traite les opérations courantes.
-- **Objectifs :**
-  - Ajouter et mettre à jour les profils des freelances.
-  - Organiser les services par catégorie.
-  - Consulter les commandes et modifier leur statut.
-  - Repérer rapidement les données manquantes.
-- **Frustrations :**
-  - Formulaires qui n'indiquent pas clairement les erreurs.
-  - Suppressions qui peuvent casser les relations.
-  - Difficulté à retrouver les commandes récentes.
-- **Scénario d'usage :** Nadia ouvre le dashboard, ajoute un freelance, crée un service lié à une catégorie, puis vérifie la commande correspondante.
+- **Activité :** développeuse web indépendante.
+- **Citation :** « Je veux garder une vue simple sur mes missions et ma trésorerie. »
+- **Objectifs :** gérer ses clients, organiser ses projets et tâches, préparer des devis et factures, suivre les paiements.
+- **Frustrations :** échéances dispersées, devis difficiles à retrouver et incertitude sur les factures en attente.
+- **Scénario :** Lina crée une fiche client, ouvre un projet, planifie les tâches, prépare un devis, puis suit la facture et le paiement.
 
-## 2. Persona secondaire : Yassine, freelance
+## Persona secondaire : Mehdi, client d'un freelance
 
-- **Âge :** 27 ans
-- **Rôle :** Freelance proposant des prestations.
-- **Citation :** « Je veux que mon profil et mes services reflètent exactement mon offre. »
-- **Profil :** Yassine transmet ses coordonnées, ses liens professionnels, ses images et les détails de ses prestations à l'administrateur.
-- **Objectifs :**
-  - Présenter ses compétences et ses coordonnées.
-  - Décrire ses services avec des tarifs à jour.
-  - Associer ses prestations aux catégories adaptées.
-- **Frustrations :**
-  - Informations obsolètes ou mal saisies.
-  - Images manquantes ou incorrectes.
-  - Service classé dans une catégorie inadaptée.
-- **Scénario d'usage :** Yassine fournit ses informations à Nadia, qui met à jour son profil et ses services dans l'administration.
+- **Âge :** 36 ans
+- **Activité :** gérant d'une petite entreprise.
+- **Citation :** « Je veux savoir ce qui est inclus, combien cela coûte et quand le travail sera terminé. »
+- **Objectifs :** recevoir un devis clair, comprendre l'avancement du projet et payer les factures convenues.
+- **Frustrations :** périmètre mal défini, échéances peu visibles et documents financiers dispersés.
+- **Scénario :** Mehdi demande une prestation, valide le devis, échange avec Lina sur l'avancement et règle la facture.
 
-## 3. Persona secondaire : Samira, responsable des commandes
+## Périmètre d'accès
 
-- **Âge :** 34 ans
-- **Rôle :** Responsable du suivi des commandes.
-- **Citation :** « Je veux voir rapidement quelle prestation est commandée et où en est la commande. »
-- **Profil :** Samira consulte les commandes et maintient leur statut à jour.
-- **Objectifs :**
-  - Retrouver la commande et son service associé.
-  - Mettre à jour le statut.
-  - Vérifier les dates et les montants.
-- **Frustrations :**
-  - Statuts difficiles à distinguer.
-  - Informations de commande dispersées.
-  - Risque d'oublier une commande à traiter.
-- **Scénario d'usage :** Samira ouvre la liste des commandes, vérifie le service associé et change le statut après le traitement.
-
-## 4. Conclusion
-
-Les personas représentent les principaux besoins couverts par l'application actuelle : administration du catalogue, mise à jour des profils et suivi des commandes. L'application du Sprint 0 reste un outil d'administration ; elle ne fournit pas d'espace client ou freelance connecté.
+Le MVP cible d'abord le freelance qui utilise l'espace de gestion. L'accès client connecté et le partage public de documents restent à préciser et ne sont pas supposés implémentés.

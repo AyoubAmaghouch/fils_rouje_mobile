@@ -1,5 +1,5 @@
 # Méthode Scrum
 
-Le travail est organisé en sprints avec un objectif, un backlog priorisé et des critères de validation. Le Sprint 0 prépare le cadrage, le modèle de données et l'environnement de développement. Les sprints suivants sont planifiés après validation du Product Owner.
+Le Product Backlog priorise les besoins du freelance. Chaque sprint possède un objectif, une sélection de user stories, une revue et une rétrospective.
 
-Les tâches sont suivies dans `issues/`, le backlog produit est maintenu dans `scrum/product-backlog.md` et la planification détaillée se trouve dans `sprints/`.
+Le Sprint 0 prépare le cadrage, les parcours, la modélisation et le socle technique. Les sprints de réalisation pourront ensuite livrer les clients/projets, tâches, devis, factures et paiements dans un ordre validé par le Product Owner.

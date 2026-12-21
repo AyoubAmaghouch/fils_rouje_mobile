@@ -1,9 +1,5 @@
 # Empathie
 
-L'analyse se concentre sur les personnes impliquées dans l'administration :
+Le freelance cherche à passer moins de temps à rassembler des informations dispersées. Il veut savoir quoi faire ensuite, quelles missions avancent et quelles factures nécessitent un suivi.
 
-- L'administrateur veut gérer les données sans erreur et accéder rapidement à chaque module.
-- Le freelance veut que son profil, ses liens et ses services soient présentés fidèlement.
-- Le responsable des commandes veut retrouver chaque prestation et mettre à jour son statut.
-
-Les besoins, difficultés et opportunités sont détaillés dans [la carte d'empathie](../../docs/analyse/empathie.md).
+Le client, partie prenante, a besoin d'un périmètre, d'un prix et d'échéances compréhensibles. La carte détaillée se trouve dans `docs/analyse/empathie.md`.

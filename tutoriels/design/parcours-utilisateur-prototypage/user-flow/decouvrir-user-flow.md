@@ -1,26 +1,20 @@
 # Découvrir le User Flow
 
-## 1. Définition
+Un User Flow décrit les étapes d'un utilisateur pour atteindre un objectif.
 
-Le User Flow est un schéma qui représente les étapes suivies par un utilisateur pour atteindre un objectif dans une application.
-
-## 2. Objectif
-
-Faciliter la navigation et organiser les étapes du parcours utilisateur.
-
-## 3. Diagramme Mermaid — Gestion des Véhicules V2
+## Exemple : suivre une mission jusqu'à son paiement
 
 ```mermaid
 flowchart TD
-    A[Accueil] --> B[Afficher les véhicules]
-    B --> C[Rechercher un véhicule]
-    C --> D{Résultat trouvé ?}
-    D -->|Oui| E[Afficher les résultats]
-    E --> F[Consulter les détails]
-    D -->|Non| G[Aucun véhicule trouvé]
-    G --> C
+    A[Créer un client] --> B[Créer une mission]
+    B --> C[Planifier des tâches]
+    B --> D[Préparer un devis]
+    D --> E{Accepté ?}
+    E -->|Oui| F[Suivre la mission]
+    F --> G[Émettre une facture]
+    G --> H[Enregistrer un paiement]
+    H --> I[Voir le solde restant]
+    E -->|Non| J[Modifier ou archiver le devis]
 ```
 
-## 4. Conclusion
-
-Le User Flow permet de visualiser le parcours de l'utilisateur, ses actions et ses choix. Il aide à concevoir une application simple et facile à utiliser.
+Le parcours doit montrer les décisions, erreurs possibles et retours vers les étapes précédentes. Vérifier la maquette avec un freelance avant de détailler tous les écrans.

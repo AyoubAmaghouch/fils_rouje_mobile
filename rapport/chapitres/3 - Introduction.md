@@ -1,5 +1,5 @@
 # Introduction
 
-Gestion de Freelances est une application web d'administration réalisée avec PHP et MySQL. Elle permet de gérer les informations des freelances, leurs services, les catégories de services et les commandes.
+Gestion de Freelance est une application web de gestion d'activité indépendante. Elle vise à réunir les informations clients, la planification des missions et le suivi administratif des devis, factures et paiements.
 
-Le projet utilise PDO pour accéder à la base de données et des pages HTML/CSS pour fournir une interface d'administration.
+Le projet est construit avec Laravel, Blade et une base relationnelle. L'architecture sépare les contrôleurs HTTP minces des services métier afin de faciliter les tests et l'évolution.

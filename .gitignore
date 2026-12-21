@@ -1,12 +1,27 @@
+# OS and editor files
 Thumbs.db
 Desktop.ini
 .DS_Store
-
 .idea/
 .vscode/
 
+# Logs and temporary files
 *.log
 
+# Local Laravel environment and generated application files
+src/.env
+src/.env.*
+!src/.env.example
+src/vendor/
+src/node_modules/
+src/public/build/
+src/public/hot
+src/storage/*.key
+src/storage/logs/*.log
+src/database/*.sqlite
+!src/database/.gitkeep
+
+# Existing project uploads
 session1/réalisastion/assets/uploads/*
 !session1/réalisastion/assets/uploads/freelances/.gitkeep
 !session1/réalisastion/assets/uploads/services/.gitkeep

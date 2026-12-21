@@ -1,11 +1,9 @@
 # Tutoriels
 
-Ce dossier rassemble les tutoriels pratiques du projet Gestion de Freelances.
+Les tutoriels suivent la structure pédagogique du projet de référence et sont adaptés à Gestion de Freelance.
 
-Exemples de sujets :
+- `design/` : Design Thinking, empathie, personas, parcours et prototypage.
+- `realisation-projet/initialisation/` : GitHub, README, stack et démarrage Laravel.
+- `scrum/initiation-scrum/` : Scrum, backlog produit, planification et vision.
 
-- Installation de XAMPP et configuration de MySQL.
-- CrÃ©ation de la base `freelance`.
-- Connexion sÃ©curisÃ©e avec PDO.
-- CrÃ©ation d'un CRUD PHP.
-- Validation et upload sÃ©curisÃ© d'une image.
+Les ateliers sont progressifs ; ils ne supposent pas que les fonctionnalités non priorisées du MVP sont déjà implémentées.

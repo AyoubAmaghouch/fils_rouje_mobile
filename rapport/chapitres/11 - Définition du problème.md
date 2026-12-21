@@ -1,5 +1,5 @@
 # Définition du problème
 
-Les informations des freelances, services, catégories et commandes doivent rester cohérentes et faciles à administrer. Sans interface centralisée, les mises à jour sont plus lentes et les relations entre les données risquent d'être incorrectes.
+Comment aider un freelance à relier ses clients, missions, tâches et documents financiers afin de réduire les oublis et de connaître rapidement l'état de son activité, sans prétendre remplacer un outil comptable certifié ?
 
-Gestion de Freelances répond à ce besoin avec un espace d'administration PHP/MySQL organisé autour des quatre entités principales.
+La réponse proposée est une application web unique, organisée autour de parcours cohérents et d'un suivi explicite des statuts et soldes.

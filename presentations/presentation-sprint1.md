@@ -2,59 +2,36 @@
 marp: true
 theme: gaia
 paginate: true
-header: "Gestion de Freelances - Sprint 1"
-footer: "Projet d'administration PHP/MySQL"
+header: "Gestion de Freelance - Sprint 1"
+footer: "Clients et projets"
 ---
 
 # Sprint 1
-## Modules d'administration
-
-Gestion de Freelances
+## Clients et projets
 
 ---
 
-## Objectif
+## Objectif proposé
 
-Valider les opérations d'administration sur les freelances, catégories, services et commandes.
-
----
-
-## Stack technique
-
-- PHP 8
-- MySQL et PDO
-- HTML5 et CSS3
-- JavaScript pour les interactions nécessaires
+Permettre au freelance de tenir à jour son référentiel clients et de rattacher ses missions à ces clients.
 
 ---
 
-## Modèle de données
+## Parcours
 
-- Freelance 1,N Service
-- Catégorie 1,N Service
-- Service 1,N Commande
+Créer client → Créer projet → Consulter le détail → Mettre à jour le statut.
 
 ---
 
-## Parcours administrateur
+## Critères de qualité
 
-1. Consulter le dashboard.
-2. Créer ou modifier un freelance.
-3. Associer un service à une catégorie et un freelance.
-4. Mettre à jour le statut d'une commande.
-
----
-
-## Qualité
-
-- Requêtes PDO préparées.
-- Validation des formulaires.
-- Échappement des données affichées.
-- Vérification des images.
-- Vérification PHP avec `php -l`.
+- Validation des champs et protection des données.
+- Un projet appartient à un client.
+- Le freelance ne voit que ses propres enregistrements.
+- Tests couvrant création, consultation et erreurs de validation.
 
 ---
 
-## Démonstration
+## Dépendances
 
-Présenter les pages CRUD et vérifier les relations de la base `freelance`.
+Valider la gestion d'authentification et l'isolation des données par compte avant de rendre le module accessible.

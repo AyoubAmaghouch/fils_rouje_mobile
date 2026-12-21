@@ -1,23 +1,20 @@
 # Planification des sprints
 
-Ce document suit les sprints du projet Gestion de Freelances. Les prochains sprints seront ajoutés après validation de leur périmètre.
+La planification est mise à jour après validation du Product Owner. Aucun sprint futur n'est considéré comme engagé avant cette validation.
 
----
+## Sprint 0 - Cadrage et préparation
 
-## Sprint 0 : Cadrage et préparation
+- **Branche :** `sprint0`
+- **Statut :** en cours
+- **Objectif :** définir le MVP, les parcours, le modèle et préparer le socle Laravel.
+- **Livrables :** documentation, backlog, maquettes, diagrammes, application locale et tests.
 
-- **Statut :** En cours de préparation
-- **Branche Git :** `sprint0`
-- **Objectif :** préparer le dépôt, clarifier les besoins d'administration, documenter le modèle relationnel et vérifier l'environnement PHP/MySQL.
-- **Activités :**
-  - Organiser la documentation et les dossiers pédagogiques.
-  - Définir les besoins du dashboard et des modules CRUD.
-  - Vérifier les tables `freelance`, `categorie_service`, `service` et `commande`.
-  - Tester la connexion PDO et les pages PHP existantes.
-  - Préparer les maquettes, le backlog et les critères de validation.
+## Sprint 1 - Référentiel clients et projets
 
-## Sprint 1 : Finalisation des modules d'administration
+- **Statut :** proposé, à valider
+- **Objectif :** permettre au freelance de gérer les clients et projets avec des relations protégées.
+- **Fonctionnalités candidates :** CRUD clients, CRUD projets, filtres, tests et vue détail.
 
-- **Statut :** À planifier
-- **Objectif :** finaliser et valider les parcours d'ajout, de consultation, de modification et de suppression des entités.
-- **Périmètre envisagé :** freelances, catégories, services, commandes, validation des données et uploads d'images.
+## Sprints suivants
+
+Les tâches de planification des tâches, devis, factures, paiements et dashboard financier seront ordonnées lors des revues de backlog, selon la capacité et les décisions du Product Owner.

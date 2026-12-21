@@ -1,163 +1,191 @@
 # Rapport de projet - Gestion de Freelances
 
 # Remerciements
-Je tiens à exprimer ma profonde et sincère gratitude envers toutes les personnes qui ont contribué, de près ou de loin, à l'aboutissement de ce projet de fin d'études. Ce travail n'aurait pu voir le jour sans leur précieux concours, leur engagement et leur bienveillance.
 
-En premier lieu, j'adresse mes remerciements les plus chaleureux à M. ES-SARRAJ Fouad., mon encadrante pédagogique, dont les conseils avisés, la rigueur scientifique et la disponibilité permanente ont été des guides indispensables tout au long de la conduite de ce projet. Ses orientations méthodologiques et ses retours critiques ont considérablement enrichi la qualité de ce travail.
-
-Je remercie également l'ensemble du corps professoral et administratif de Solicode pour la qualité de la formation dispensée, qui m'a fourni les outils conceptuels et techniques nécessaires à la réalisation de ce projet. Chaque cours, chaque atelier pratique et chaque projet académique ont contribué à forger les compétences mobilisées dans ce mémoire.
-
-Ma reconnaissance va également à mes camarades de promotion pour les échanges intellectuels fructueux, l'entraide permanente et le partage de connaissances qui ont caractérisé notre cohabitation académique. Ces interactions ont nourri ma réflexion et stimulé ma créativité tout au long du processus de développement.
-
-Enfin, je ne saurais clore ces remerciements sans exprimer ma profonde gratitude envers ma famille, dont le soutien moral et matériel m'a permis de mener mes études dans les meilleures conditions possibles. Leur foi en mes capacités a été le moteur de ma persévérance.
-
-Merci à tous.
+Je remercie l'équipe pédagogique de Solicode Tanger pour son accompagnement durant la réalisation de ce projet. Je remercie également les personnes ayant partagé leurs besoins et leurs retours sur la gestion quotidienne d'une activité freelance.
 
 # Table des matières
 
-- [Remerciements](#remerciements)
-- [Introduction](#introduction)
-- [Contexte du projet](#contexte-du-projet)
-- [Cahier des charges](#cahier-des-charges)
-- [Méthodologie de travail](#methodologie-de-travail)
-- [Méthode de travail](#methode-de-travail)
-- [Design thinking](#design-thinking)
-- [Planification](#planification)
-- [Branche fonctionnelle](#branche-fonctionnelle)
-- [Carte d'empathie](#carte-dempathie)
-- [Définition du problème](#definition-du-probleme)
-- [Idéation](#ideation)
-- [Diagramme de cas d'utilisation](#diagramme-de-cas-dutilisation)
-- [Branche technique](#branche-technique)
-- [Stack technologique](#stack-technologique)
-- [Architecture du système](#architecture-du-systeme)
-- [Prototype (fonctionnalités, classes)](#prototype-fonctionnalites-classes)
-- [Conception](#conception)
-- [Diagramme de classes](#diagramme-de-classes)
-- [Maquettes](#maquettes)
-- [Réalisation](#realisation)
-- [Interfaces](#interfaces)
-- [Méthode agile 2TUP](#23-2tup)
-- [Conclusion](#conclusion)
+1. [Remerciements](#remerciements)
+2. [Introduction](#introduction)
+3. [Contexte du projet](#contexte-du-projet)
+4. [Cahier des charges](#cahier-des-charges)
+5. [Méthodologie de travail](#méthodologie-de-travail)
+6. [Méthode Scrum](#méthode-scrum)
+7. [Design Thinking](#design-thinking)
+8. [Planification](#planification)
+9. [Empathie](#empathie)
+10. [Définition du problème](#définition-du-problème)
+11. [Idéation](#idéation)
+12. [Diagramme de cas d'utilisation](#diagramme-de-cas-dutilisation)
+13. [Conception](#conception)
+14. [Diagramme de classes](#diagramme-de-classes)
+15. [Maquettes](#maquettes)
+16. [Réalisation](#réalisation)
+17. [Interfaces](#interfaces)
+18. [Conclusion](#conclusion)
 
 # Introduction
 
-Gestion de Freelances est une application web d'administration réalisée avec PHP et MySQL. Elle permet de gérer les informations des freelances, leurs services, les catégories de services et les commandes.
+Gestion de Freelance est une application web de gestion d'activité indépendante. Elle vise à réunir les informations clients, la planification des missions et le suivi administratif des devis, factures et paiements.
 
-Le projet utilise PDO pour accéder à la base de données et des pages HTML/CSS pour fournir une interface d'administration.
+Le projet est construit avec Laravel, Blade et une base relationnelle. L'architecture sépare les contrôleurs HTTP minces des services métier afin de faciliter les tests et l'évolution.
 
 # Contexte du projet
 
-Le projet répond au besoin de centraliser les données de freelances et de leurs prestations. L'administrateur dispose d'un espace unique pour maintenir les profils, les catégories, les services et les commandes.
+Un freelance doit coordonner plusieurs clients et missions tout en respectant les échéances et en suivant les documents financiers. Lorsque ces informations sont réparties entre courriels, tableurs et fichiers, il devient difficile de conserver une vue fiable.
 
-La base de données `freelance` organise ces informations autour de quatre entités relationnelles et de leurs clés étrangères.
+L'application cible d'abord le freelance comme utilisateur principal. Le client est une partie prenante liée aux devis, projets et factures ; un portail client n'est pas inclus par défaut dans le MVP.
 
 # Cahier des charges
 
-## Objectifs fonctionnels
+## Fonctions attendues
 
-- Afficher les statistiques principales sur le dashboard.
-- Ajouter, consulter, modifier et supprimer les freelances.
-- Gérer les catégories de services.
-- Gérer les services et leurs liens vers les freelances et catégories.
-- Consulter les commandes et modifier leur statut.
-- Gérer les images et les liens sociaux des freelances.
+- Gérer les clients et leurs coordonnées.
+- Créer des projets ou missions associés à des clients.
+- Organiser les tâches avec statut, priorité et échéance.
+- Créer et suivre des devis.
+- Créer des factures et enregistrer les paiements.
+- Afficher le montant facturé, payé et restant dû.
 
 ## Contraintes techniques
 
-- PHP 8 ou supérieur, sans framework PHP.
-- MySQL avec accès PDO et requêtes préparées.
-- HTML5, CSS3 et JavaScript lorsque nécessaire.
-- Validation des formulaires et échappement des données affichées.
-- Upload d'images avec vérification du type et de la taille.
-- Interface d'administration responsive.
+- Laravel et PHP.
+- Architecture contrôleur mince → classe Service.
+- Blade responsive et Tailwind CSS.
+- MySQL en production, SQLite accepté en local.
+- Authentification et contrôle d'accès aux données du freelance.
+- Tests automatisés des règles métier.
 
-## Hors périmètre
+## Hors périmètre initial
 
-- Espace client, inscription et connexion client.
-- Paiement en ligne.
-- Marketplace publique.
-- Messagerie instantanée.
+Paiement en ligne, comptabilité certifiée, déclarations fiscales et portail client connecté.
 
 # Méthodologie de travail
 
+Le projet suit une démarche d'imitation et d'apprentissage progressif. Les tutoriels fournissent un cadre initial, puis les besoins sont traduits en tâches vérifiables et en incréments fonctionnels.
+
+La démarche combine Scrum pour l'organisation, Design Thinking pour comprendre les utilisateurs, 2TUP pour distinguer l'analyse fonctionnelle de l'analyse technique, et UML/Mermaid pour communiquer les modèles.
+
 # Méthode Scrum
 
-Le travail est organisé en sprints avec un objectif, un backlog priorisé et des critères de validation. Le Sprint 0 prépare le cadrage, le modèle de données et l'environnement de développement. Les sprints suivants sont planifiés après validation du Product Owner.
+Le Product Backlog priorise les besoins du freelance. Chaque sprint possède un objectif, une sélection de user stories, une revue et une rétrospective.
 
-Les tâches sont suivies dans `issues/`, le backlog produit est maintenu dans `scrum/product-backlog.md` et la planification détaillée se trouve dans `sprints/`.
+Le Sprint 0 prépare le cadrage, les parcours, la modélisation et le socle technique. Les sprints de réalisation pourront ensuite livrer les clients/projets, tâches, devis, factures et paiements dans un ordre validé par le Product Owner.
 
-# Design thinking
+# Design Thinking
 
-Ainsi, l'adoption de Scrum permet d'assurer une organisation progressive du travail autour du Gestion de Freelances. La collaboration, les revues de sprint et les ajustements réguliers servent à maintenir l'application alignée avec les besoins de ses utilisateurs.
+La démarche Design Thinking permet de partir des problèmes vécus par le freelance avant de choisir une solution.
 
-## Design thinking
-
-Le Design Thinking est une approche de résolution de problèmes centrée sur l’humain. Elle vise à comprendre en profondeur les besoins réels des utilisateurs afin de concevoir des solutions innovantes, utiles et adaptées. Cette méthode est largement utilisée dans les domaines du design, de la technologie, de l’éducation et de l’innovation pour répondre à des problématiques complexes.
-
-![Design Thinking](../assets/design_thinking.jpg)
-
-*Figure : Méthodologie Design Thinking*
-
-Le Design Thinking est particulièrement utilisé pour :
-
-- Encourager la créativité et l’innovation dans la conception de solutions ;
-- Proposer des réponses réellement adaptées aux besoins des utilisateurs ;
-- Favoriser la collaboration entre différentes équipes de travail ;
-- Résoudre des problèmes complexes ou mal définis de manière structurée.
-
-## Les étapes du Design Thinking
-
-Le processus du Design Thinking se compose de plusieurs étapes essentielles :
-
-- **Empathie (Empathize)** : cette étape consiste à comprendre l’utilisateur en l’observant, en l’interrogeant et en analysant son comportement. L’objectif est d’identifier ses besoins, ses attentes et ses difficultés réelles.
-- **Définition du problème (Define)** : elle permet de regrouper les informations collectées afin de formuler un problème clair et centré sur l’utilisateur, souvent exprimé sous forme de question comme : « Comment pourrions-nous améliorer… ? »
-- **Idéation (Ideate)** : cette phase consiste à générer un maximum d’idées possibles sans jugement, en utilisant des techniques comme le brainstorming ou le mind mapping afin de stimuler la créativité.
-- **Prototype** : elle consiste à créer une version simplifiée de la solution proposée (maquette, interface ou modèle) afin de tester rapidement les idées.
-- **Test** : cette dernière étape permet de tester le prototype auprès des utilisateurs, de recueillir leurs retours et d’améliorer la solution en fonction des résultats obtenus.
-
-Le Design Thinking est donc une méthode structurée et flexible qui permet de transformer une idée en solution concrète en mettant toujours l’utilisateur au centre du processus.
+1. **Empathie :** comprendre le suivi quotidien des clients, missions, tâches et règlements.
+2. **Définition :** formuler le problème de dispersion des informations et de visibilité financière.
+3. **Idéation :** proposer un dashboard et des parcours métier reliés.
+4. **Prototype :** représenter les écrans et interactions principales.
+5. **Test :** recueillir des retours et ajuster le MVP.
 
 # Planification
 
+Le Sprint 0 couvre le cadrage et la préparation. Le Sprint 1 est proposé pour la gestion des clients et des projets, sous réserve de validation. Les tâches, devis, factures et paiements seront ordonnés selon leurs dépendances et la capacité de l'équipe.
+
+Le détail du Sprint 0 est maintenu dans `sprints/sprint-0.md`; les décisions de planification sont suivies dans `sprints/sprints.md`.
+
 # Empathie
 
-L'analyse se concentre sur les personnes impliquées dans l'administration :
+Le freelance cherche à passer moins de temps à rassembler des informations dispersées. Il veut savoir quoi faire ensuite, quelles missions avancent et quelles factures nécessitent un suivi.
 
-- L'administrateur veut gérer les données sans erreur et accéder rapidement à chaque module.
-- Le freelance veut que son profil, ses liens et ses services soient présentés fidèlement.
-- Le responsable des commandes veut retrouver chaque prestation et mettre à jour son statut.
-
-Les besoins, difficultés et opportunités sont détaillés dans [la carte d'empathie](../../docs/analyse/empathie.md).
+Le client, partie prenante, a besoin d'un périmètre, d'un prix et d'échéances compréhensibles. La carte détaillée se trouve dans `docs/analyse/empathie.md`.
 
 # Définition du problème
 
-Les informations des freelances, services, catégories et commandes doivent rester cohérentes et faciles à administrer. Sans interface centralisée, les mises à jour sont plus lentes et les relations entre les données risquent d'être incorrectes.
+Comment aider un freelance à relier ses clients, missions, tâches et documents financiers afin de réduire les oublis et de connaître rapidement l'état de son activité, sans prétendre remplacer un outil comptable certifié ?
 
-Gestion de Freelances répond à ce besoin avec un espace d'administration PHP/MySQL organisé autour des quatre entités principales.
+La réponse proposée est une application web unique, organisée autour de parcours cohérents et d'un suivi explicite des statuts et soldes.
 
 # Idéation
+
+Les idées retenues pour le MVP sont :
+
+- Un dashboard qui met en évidence les prochaines tâches et factures à suivre.
+- Une fiche client reliée à ses projets.
+- Des tâches ordonnées par échéance et statut.
+- Un cycle de devis avec états brouillon, envoyé, accepté, refusé ou expiré.
+- Des factures avec paiements partiels et calcul du solde restant.
+- Un historique lisible des changements importants.
+
+Les paiements en ligne et automatisations externes restent hors périmètre initial.
 
 # Diagramme de cas d'utilisation
 
 ```mermaid
 flowchart LR
-    Admin[Administrateur]
-    Admin --> Dashboard[Consulter le dashboard]
-    Admin --> Freelances[Gérer les freelances]
-    Admin --> Categories[Gérer les catégories]
-    Admin --> Services[Gérer les services]
-    Admin --> Commandes[Consulter et mettre à jour les commandes]
+    F[Freelance]
+    C[Client]
+    F --> A[Gérer les clients]
+    F --> B[Gérer les projets et missions]
+    F --> D[Planifier les tâches]
+    F --> E[Préparer et suivre les devis]
+    F --> G[Émettre les factures]
+    F --> H[Enregistrer les paiements]
+    F --> I[Consulter le tableau de bord]
+    C -. reçoit devis et factures .-> E
+    C -. règle une facture .-> H
 ```
 
 # Conception
 
+L'application sépare l'interface Blade, les contrôleurs HTTP, les classes Service et les modèles Eloquent. Les routes exigent une identité utilisateur pour accéder aux données personnelles.
+
+Les projets sont rattachés à des clients ; les tâches sont rattachées à des projets ; devis et factures sont rattachés à des clients et éventuellement à des projets ; les paiements sont rattachés aux factures.
+
 # Diagramme de classes
+
+```mermaid
+classDiagram
+    User "1" --> "*" Client : possède
+    Client "1" --> "*" Project : commande
+    Project "1" --> "*" Task : contient
+    Client "1" --> "*" Quote : reçoit
+    Client "1" --> "*" Invoice : reçoit
+    Project "0..1" --> "*" Quote : concerne
+    Project "0..1" --> "*" Invoice : concerne
+    Invoice "1" --> "*" Payment : réglée par
+    class User
+    class Client
+    class Project
+    class Task
+    class Quote
+    class Invoice
+    class Payment
+```
 
 # Maquettes
 
+La maquette initiale présente un dashboard responsive avec navigation, projets actifs, tâches à venir, devis en attente et factures impayées. Elle est disponible dans `docs/conception/maquettes/`.
+
+Les formulaires et listes devront réutiliser les composants de `docs/conception/ui-kit.md`.
+
 # Réalisation
+
+Le projet est créé avec Laravel dans `src/`. Les migrations versionnent le schéma, Eloquent représente les relations et les classes Service portent les traitements métier réutilisables.
+
+Les changements sont développés par incréments, accompagnés de tests et vérifiés avant intégration. Les calculs financiers et les transitions d'état font l'objet de règles explicites.
 
 # Interfaces
 
-# Chapitre 2 : Conclusion
+Les interfaces prévues pour le MVP sont :
+
+- Tableau de bord de l'activité.
+- Liste, détail et formulaire client.
+- Liste, détail et formulaire projet.
+- Vue de suivi des tâches.
+- Éditeur et aperçu de devis.
+- Liste et détail des factures.
+- Historique des paiements et solde.
+
+Toutes les pages privées doivent respecter l'authentification, l'isolation des données par utilisateur et les états de chargement, erreur et liste vide.
+
+# Conclusion
+
+Gestion de Freelance propose un cadre de travail pour centraliser l'activité indépendante, des clients et missions jusqu'au suivi des règlements. Le MVP privilégie la clarté des relations, la protection des données et la justesse du suivi financier.
+
+Les règles fiscales, la devise et les besoins d'un éventuel portail client restent à confirmer avant un usage professionnel en production.

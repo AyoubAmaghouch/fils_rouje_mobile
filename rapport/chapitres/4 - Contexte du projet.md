@@ -1,5 +1,5 @@
 # Contexte du projet
 
-Le projet répond au besoin de centraliser les données de freelances et de leurs prestations. L'administrateur dispose d'un espace unique pour maintenir les profils, les catégories, les services et les commandes.
+Un freelance doit coordonner plusieurs clients et missions tout en respectant les échéances et en suivant les documents financiers. Lorsque ces informations sont réparties entre courriels, tableurs et fichiers, il devient difficile de conserver une vue fiable.
 
-La base de données `freelance` organise ces informations autour de quatre entités relationnelles et de leurs clés étrangères.
+L'application cible d'abord le freelance comme utilisateur principal. Le client est une partie prenante liée aux devis, projets et factures ; un portail client n'est pas inclus par défaut dans le MVP.
