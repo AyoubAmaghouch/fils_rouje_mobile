@@ -6,7 +6,7 @@ Les profils des freelances, leurs services et les commandes sont dispersés
 mal classés et commandes difficiles à suivre.
 
 ## 2. Réponse apportée par le produit
-Un back-office PHP/MySQL unique : dashboard, CRUD freelances, catégories et
+Un back-office Laravel/MySQL unique : dashboard, CRUD freelances, catégories et
 services, consultation des commandes et changement de statut.
 
 ## 3. Acteurs
@@ -29,8 +29,8 @@ Relations : freelance 1,N service ; catégorie 1,N service ;
 service 1,N commande.
 
 ## 6. Contraintes
-PHP 8+, MySQL, PDO et requêtes préparées, HTML5/CSS3/JavaScript,
-XAMPP/Apache en local, pas de framework PHP au Sprint 0, interface responsive.
+PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
+Laravel Sanctum, PHPUnit et Git ; interface responsive.
 
 ## 7. Planning prévisionnel
 6 sprints (voir README section 10 et `scrum/product-backlog.md`) :
@@ -43,4 +43,5 @@ uploads non contrôlés ; statuts de commande à définir précisément avec le 
 
 ## 9. Critère de sortie du Sprint 0
 Documentation complète et cohérente, maquette du dashboard présentable,
-backlog priorisé, environnement XAMPP vérifié et code présent dans le dépôt.
+backlog priorisé, environnement Laravel/MySQL opérationnel et code présent
+dans `src/`.

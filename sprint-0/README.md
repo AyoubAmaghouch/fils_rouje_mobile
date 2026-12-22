@@ -2,7 +2,7 @@
 
 **Gérer les freelances, leurs services et les commandes — en un seul endroit.**
 
-Gestion de Freelances est une application d'administration PHP/MySQL qui
+Gestion de Freelances est une application d'administration Laravel/MySQL qui
 centralise les profils des freelances, les catégories de services, les
 services proposés (gigs) et le suivi des commandes, avec un tableau de bord
 et des statistiques.
@@ -45,35 +45,34 @@ paiement en ligne, marketplace publique et application mobile séparée ne font
 
 | Couche | Technologie | Rôle |
 |---|---|---|
-| Backend | **PHP 8+** (sans framework au Sprint 0) | Pages d'administration, logique CRUD |
-| Accès données | **PDO** | Connexion MySQL, requêtes préparées |
-| Base de données | **MySQL** | 4 tables relationnelles |
-| Frontend | **HTML5, CSS3, JavaScript** | Interface responsive, confirmations |
-| Serveur local | **XAMPP / Apache** | Développement et démonstration |
-| Versions | **Git + GitHub** | Branches par sprint (`sprint0`, …) |
-| Modélisation | **Mermaid / UML** | Cas d'utilisation, diagramme de classes |
+| Backend | **PHP 8.5 + Laravel 13** | Requêtes, règles métier, pages HTML et réponses JSON |
+| Base de données | **MySQL 8.0** | Persistance des données relationnelles du projet |
+| Interface | **Tailwind CSS v4 + Preline UI** | Mise en page responsive |
+| Interactions | **Alpine.js** | Menus, filtres et recherche rapide |
+| Authentification et API | **Laravel + Sanctum** | Connexion, Policies, Gates, rôle `UserRole` et jetons JSON |
+| Tests | **PHPUnit** | Tests automatisés |
+| Historique du code | **Git** | Suivi des changements et travail par étapes |
 
 Détail : [stack technique](docs/cadrage/stack-technique.md).
 
 ## 4. Architecture
 
 ```text
-Navigateur (HTML/CSS/JS)
+Navigateur (Tailwind CSS / Preline UI / Alpine.js)
         |
-   Pages PHP admin/  (formulaires + validation)
+   Routes Laravel → contrôleurs → vues Blade
         |
-   includes/ + config/database.php  (connexion PDO)
+   Eloquent / Laravel Sanctum
         |
-      MySQL (base `freelance`)
+    MySQL 8.0
 ```
 
-Règles du projet : requêtes préparées partout, échappement à l'affichage,
-validation côté serveur, confirmation avant suppression, suppression bloquée
-ou contrôlée quand des enregistrements liés existent.
+La sécurité s'appuie sur les protections natives de Laravel, les Policies et
+Gates, ainsi que Sanctum pour les jetons d'API JSON.
 
 ## 5. Modèle de données
 
-Base `freelance` — **4 tables** :
+Modèle fonctionnel du back-office — **4 tables** :
 
 | Table | Rôle |
 |---|---|
@@ -84,49 +83,47 @@ Base `freelance` — **4 tables** :
 
 Relations : un freelance propose plusieurs services ; une catégorie regroupe
 plusieurs services ; un service peut recevoir plusieurs commandes.
-Le schéma exact est porté par `session1/réalisastion/database.sql`
-(à ajouter au dépôt, voir section 7).
+Le schéma évolue avec les migrations Laravel dans `src/database/migrations/`.
 
 ## 6. Sécurité et rôles
 
 - Un seul rôle au MVP : **administrateur**.
-- Requêtes préparées PDO : aucune donnée de formulaire concaténée en SQL.
-- Échappement HTML à l'affichage, validation des champs obligatoires.
+- Authentification et autorisation avec Laravel, Policies, Gates et `UserRole`.
+- Sanctum gère les jetons d'accès aux API JSON.
 - Uploads : extension, type MIME et taille vérifiés avant enregistrement.
 - Aucun mot de passe ni secret commité dans Git.
 
 ## 7. État du projet
 
 > **Statut Sprint 0 :** cadrage, analyse, conception, backlog, rapport et
-> présentation sont rédigés dans ce dossier. Le code PHP existant doit être
-> ajouté au dépôt pour que le démarrage ci-dessous fonctionne.
+> présentation sont rédigés dans ce dossier. Le socle Laravel se trouve dans
+> `src/`.
 
 - ✅ Note de cadrage, vision produit, personas et carte d'empathie.
 - ✅ User flow, UI kit et maquette HTML du dashboard
   (`docs/conception/maquettes/index.html`).
 - ✅ Product Backlog Scrum : 6 sprints, user stories priorisées.
 - ✅ Rapport en 19 chapitres et présentation Sprint 0.
-- ⚠️ À faire : pousser `session1/réalisastion/` + `database.sql` dans le
-  dépôt, puis vérifier l'installation XAMPP de bout en bout.
+- ⚠️ À faire : compléter les fonctionnalités métier et valider leur
+   intégration avec MySQL 8.0.
 
 ## 8. Installation (développement local)
 
-Prérequis : XAMPP (Apache + MySQL + PHP 8+), Git.
+Prérequis : PHP 8.5, Composer, Node.js/npm, MySQL 8.0 et Git.
 
-1. Démarrer Apache et MySQL depuis XAMPP.
-2. Importer `session1/réalisastion/database.sql` dans phpMyAdmin
-   (base `freelance`).
-3. Vérifier les paramètres MySQL dans
-   `session1/réalisastion/config/database.php`.
-4. Ouvrir `session1/réalisastion/admin/` via le serveur Apache
-   (par exemple `http://localhost/.../admin/`).
+1. Depuis `src/`, installer les dépendances avec `composer install`.
+2. Configurer les paramètres MySQL dans `src/.env` et générer la clé avec
+   `php artisan key:generate`.
+3. Créer ou mettre à jour le schéma avec `php artisan migrate`.
+4. Installer les dépendances frontend et compiler les assets avec
+   `npm install` puis `npm run build`.
+5. Démarrer le serveur local avec `php artisan serve`.
 
 ## 9. Tests
 
-Vérifications du Sprint 0 : syntaxe PHP (`php -l` sur chaque fichier),
-connexion PDO, import SQL sans erreur, CRUD de chaque entité, upload image
-valide et invalide, suppression avec enregistrements liés, affichage
-responsive mobile et desktop. Résultats à consigner dans
+Lancer les tests automatisés avec `php artisan test`. Les tests couvrent les
+routes, les fonctionnalités CRUD, les uploads et les règles de sécurité.
+Résultats à consigner dans
 [`sprints/pv-review-0.md`](sprints/pv-review-0.md) après exécution réelle.
 
 ## 10. Méthode de travail — Scrum
@@ -144,14 +141,12 @@ Détail : [`scrum/product-backlog.md`](scrum/product-backlog.md).
 
 ## 11. Questions fréquentes
 
-**Pourquoi pas de framework au Sprint 0 ?** Le périmètre validé est un
-back-office PHP/PDO simple, adapté au projet étudiant ; une migration
-Laravel pourra être étudiée après le MVP.
+**Pourquoi Laravel ?** Laravel fournit le socle serveur, l'authentification,
+les protections de sécurité et les outils de test du projet.
 
 **Y a-t-il un espace client ?** Non, hors MVP : seule l'administration existe.
 
-**Où est le code ?** Dans `session1/réalisastion/` — à pousser dans le dépôt
-(voir section 7).
+**Où est le code ?** Dans le dossier `src/`.
 
 ## 12. Documentation du projet
 
@@ -163,4 +158,4 @@ Laravel pourra être étudiée après le MVP.
 ## 13. Évolutions possibles
 
 Espace freelance et client connectés, recherche publique de services, avis,
-paiement en ligne, API pour une application mobile, migration Laravel.
+paiement en ligne et extension de l'API JSON avec Sanctum.

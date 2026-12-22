@@ -16,7 +16,8 @@ Service lié à un freelance et une catégorie ; suppression contrôlée ; uploa
 Paiement, messagerie, comptes publics, mobile séparé.
 
 ## 6. Contraintes et choix techniques
-PHP/PDO/MySQL, responsive, XAMPP.
+PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
+Laravel Sanctum, PHPUnit, Git et interface responsive.
 
 ## 7. Planning et état
 6 sprints ; Sprint 0 documentaire terminé, code à intégrer au dépôt.

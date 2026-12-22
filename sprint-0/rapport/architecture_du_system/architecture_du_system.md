@@ -1,10 +1,11 @@
 # Architecture du système — Gestion de Freelances
 
 ## Architecture cible
-Navigateur → pages PHP admin → PDO → MySQL (base `freelance`).
+Navigateur → routes Laravel → contrôleurs → vues Blade → MySQL 8.0.
 
 ## Responsabilités des couches
-Présentation HTML/CSS/JS ; logique et validation en PHP ; persistance MySQL avec clés étrangères.
+Présentation Tailwind CSS v4/Preline UI et Alpine.js ; règles métier et
+validation dans Laravel 13 ; persistance MySQL avec clés étrangères.
 
 ## API future
 Hors MVP ; possible après stabilisation du back-office.

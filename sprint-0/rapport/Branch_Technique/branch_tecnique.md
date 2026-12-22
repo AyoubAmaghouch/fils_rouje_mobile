@@ -1,13 +1,15 @@
 # Branche technique — Gestion de Freelances
 
 ## Stack cible
-PHP 8+, PDO, MySQL, HTML5/CSS3/JavaScript, XAMPP/Apache, Git/GitHub.
+PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
+Laravel Sanctum, PHPUnit et Git.
 
 ## État du socle vérifié
-Documentation Sprint 0 terminée ; code à pousser dans le dépôt et installation à vérifier.
+Application Laravel dans `src/` ; configuration locale et environnement de test séparés.
 
 ## Architecture cible
-Pages PHP `admin/` → connexion PDO centralisée → MySQL. Validation serveur, requêtes préparées.
+Routes Laravel → contrôleurs → vues Blade ; Eloquent accède à MySQL ;
+Policies, Gates et Sanctum assurent l'authentification et l'autorisation.
 
 ## Positionnement par rapport à la référence
 Même structure Sprint 0 que le modèle, contenu entièrement adapté au sujet freelance.

@@ -1,33 +1,11 @@
-# Stack technique — Gestion de Freelances
+# Outils Techniques du Projet (Stack Technique)
 
-## 1. Stack retenue
-- Backend : PHP 8+ sans framework (pages d'administration, logique CRUD).
-- Données : MySQL, 4 tables, clés primaires et étrangères.
-- Accès : PDO, requêtes préparées systématiques.
-- Frontend : HTML5, CSS3 responsive, JavaScript (confirmations, interactions).
-- Serveur local : XAMPP / Apache. Versions : Git + GitHub.
-- Modélisation : Mermaid / UML (cas d'utilisation, classes).
+Voici chaque outil utilisé dans le projet et son rôle simple :
 
-## 2. Architecture
-Navigateur → pages PHP `admin/` → `includes/` + `config/database.php`
-(connexion PDO) → MySQL. Validation côté serveur, échappement à l'affichage,
-confirmation avant suppression.
-
-## 3. Base de données du Sprint 0
-Base `freelance` créée par `session1/réalisastion/database.sql` :
-`freelance`, `categorie_service`, `service`, `commande`.
-
-## 4. Environnement à vérifier
-PHP 8+, Apache et MySQL via XAMPP, navigateur récent, Git.
-Noter les versions réelles du poste dans le PV de revue après vérification.
-
-## 5. Installation du socle (Sprint 0)
-Démarrer XAMPP, importer le SQL dans phpMyAdmin, vérifier
-`config/database.php`, ouvrir `admin/` via Apache, contrôler `php -l`.
-
-## 6. Commandes de référence
-```powershell
-php -l admin/index.php
-git status
-git branch
-```
+- **PHP 8.5 & Laravel 13 :** Le moteur côté serveur. Il reçoit les requêtes des utilisateurs, applique les règles du site et renvoie les pages HTML ou les réponses JSON.
+- **MySQL 8.0 :** La base de données. Elle sauvegarde les articles, les catégories, les tags et les comptes utilisateurs.
+- **Tailwind CSS v4 & Preline UI :** Le design du site. Ils permettent de mettre en page les écrans rapidement et de les adapter aux écrans d'ordinateur et de téléphone.
+- **Alpine.js :** Les petites interactions dans la page (menus, filtres, recherche rapide) sans recharger toute la page.
+- **Sécurité native Laravel & Sanctum :** La gestion de la connexion, des permissions (Policies, Gates, Enum `UserRole`) et des jetons d'API JSON.
+- **PHPUnit :** Les tests automatiques pour vérifier que le code fonctionne sans erreur.
+- **Git :** L'outil pour sauvegarder l'historique du code et travailler proprement par étapes.

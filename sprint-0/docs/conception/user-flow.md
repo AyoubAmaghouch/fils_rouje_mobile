@@ -6,7 +6,7 @@ commandes) → accès rapide aux listes et aux dernières commandes.
 
 ## 2. Gérer un freelance
 Liste des freelances → Ajouter / Modifier → formulaire validé (identité,
-coordonnées, image, liens sociaux) → enregistrement PDO → retour liste
+coordonnées, image, liens sociaux) → enregistrement Laravel/MySQL → retour liste
 avec message de confirmation. Suppression : confirmation, contrôle des
 services liés.
 

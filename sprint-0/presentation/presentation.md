@@ -439,11 +439,12 @@ Aujourd'hui, la gestion des freelances et de leurs prestations reste **dispersé
 
 ## Stack technologique
 
-- **Backend** · PHP 8+ · PDO avec requêtes préparées · pages d'administration
-- **Base de données** · MySQL · 4 tables relationnelles · clés étrangères
-- **Frontend** · HTML5 · CSS3 responsive · JavaScript
-- **Serveur local** · XAMPP / Apache · import SQL via phpMyAdmin
-- **Outils & Diagrammes** · Mermaid · UML · Git et GitHub
+- **Backend** · PHP 8.5 · Laravel 13 · pages HTML et réponses JSON
+- **Base de données** · MySQL 8.0 · données relationnelles du projet
+- **Frontend** · Tailwind CSS v4 · Preline UI · interface responsive
+- **Interactions** · Alpine.js · menus, filtres et recherche rapide
+- **Sécurité** · Laravel · Sanctum · Policies · Gates · enum `UserRole`
+- **Tests et versions** · PHPUnit · Git
 
 ---
 
@@ -467,10 +468,10 @@ Aujourd'hui, la gestion des freelances et de leurs prestations reste **dispersé
 
 ## Structure technique
 
-- **Administration** · `session1/réalisastion/admin/` (pages CRUD et dashboard)
-- **Configuration** · `config/database.php` (connexion PDO à MySQL)
-- **Composants partagés** · `includes/` et `assets/` (CSS, JavaScript, uploads)
-- **Données** · `database.sql` crée la base `freelance` et ses 4 tables
+- **Administration** · `src/routes/` et `src/app/Http/Controllers/`
+- **Interface** · `src/resources/views/` (vues Blade)
+- **Configuration** · `src/.env` (connexion MySQL)
+- **Données** · migrations Laravel dans `src/database/migrations/`
 
 ---
 
@@ -512,8 +513,8 @@ Aujourd'hui, la gestion des freelances et de leurs prestations reste **dispersé
 ## Conclusion
 
 - **Sprint 0 terminé** · Cadrage, personas, maquette, backlog de 14 User Stories et rapport en 19 chapitres.
-- **Architecture maîtrisée** · PHP/PDO et MySQL, requêtes préparées, validation côté serveur, interface responsive.
+- **Architecture maîtrisée** · Laravel 13, MySQL 8.0, sécurité native, Sanctum et interface responsive.
 - **Compétences mobilisées** · Analyse des besoins, UML, développement web, Git et méthodes agiles.
-- **Perspectives** · Intégrer le code au dépôt, terminer les CRUD sprint par sprint, puis espace client/freelance et paiement.
+- **Perspectives** · Terminer les CRUD sprint par sprint, puis espace client/freelance et paiement.
 
 **Merci de votre attention.**

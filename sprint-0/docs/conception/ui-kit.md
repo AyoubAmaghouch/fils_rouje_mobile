@@ -25,5 +25,5 @@ Tableaux défilants horizontalement sur mobile, cibles tactiles ≥ 40px,
 contrastes suffisants, labels associés aux champs, focus visible.
 
 ## 6. Correspondance avec le code
-La maquette `maquettes/index.html` reprend ces tokens ; les pages PHP de
-`admin/` doivent réutiliser les mêmes classes CSS.
+La maquette `maquettes/index.html` reprend ces tokens ; les vues Blade de
+`src/resources/views/` les réutilisent avec Tailwind CSS v4 et Preline UI.

@@ -4,8 +4,8 @@
 User story comprise, critères d'acceptation écrits, dépendances identifiées.
 
 ## Definition of Done
-Code fonctionnel en local XAMPP, requêtes préparées, validation serveur,
-`php -l` sans erreur, test manuel consigné, documentation à jour, commit Git.
+Code fonctionnel avec Laravel 13 et MySQL 8.0, validation serveur, tests
+PHPUnit réussis, interface responsive, documentation à jour, commit Git.
 
 ## Sprint 0 — Fondations
 ### US-01 — Cadrage et documentation (3 points)
@@ -13,7 +13,8 @@ Note de cadrage, vision, personas, empathie rédigés et cohérents.
 ### US-02 — Conception (3 points)
 User flow, UI kit et maquette dashboard responsive présentables.
 ### US-03 — Environnement et dépôt (2 points)
-XAMPP vérifié, base `freelance` importée, code poussé dans le dépôt.
+Environnement PHP 8.5/Laravel 13/MySQL 8.0 vérifié, application dans `src/`,
+code poussé dans le dépôt.
 
 ## Sprint 1 — Freelances et catégories
 ### US-04 — Gérer les freelances (5 points)

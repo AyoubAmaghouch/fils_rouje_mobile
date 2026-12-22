@@ -19,4 +19,5 @@ Filtres, suppressions sûres.
 Tests, polish, rapport et présentation finale.
 
 ## État d'avancement honnête
-Sprint 0 documentaire terminé ; code PHP existant à pousser dans le dépôt et installation XAMPP à vérifier de bout en bout.
+Socle Laravel 13 présent dans `src/` ; les fonctionnalités métier restent à
+réaliser sprint par sprint et à valider avec MySQL 8.0.

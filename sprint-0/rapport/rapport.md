@@ -1,5 +1,11 @@
 # Rapport de Projet : Gestion de Freelances
 
+---
+
+
+
+---
+
 # Remerciements
 
 Je remercie l'équipe pédagogique de Solicode Tanger, mon formateur et les personnes qui m'ont aidé à cadrer ce projet fil rouge, ainsi que les freelances dont les besoins ont inspiré les personas de Gestion de Freelances.
@@ -32,7 +38,11 @@ Je remercie l'équipe pédagogique de Solicode Tanger, mon formateur et les pers
 
 # Introduction
 
-Gestion de Freelances est une application d'administration PHP/MySQL qui centralise les profils des freelances, les catégories de services, les services proposés et les commandes. Ce rapport présente le cadrage, la conception et la réalisation par sprints du projet fil rouge.
+Gestion de Freelances est une application d'administration construite avec
+PHP 8.5, Laravel 13 et MySQL 8.0. Elle centralise les profils des freelances,
+les catégories de services, les services proposés et les commandes. Ce
+rapport présente le cadrage, la conception et la réalisation par sprints du
+projet fil rouge.
 
 ---
 
@@ -48,7 +58,9 @@ Projet fil rouge mobile, Solicode Tanger, développement web et mobile. Le besoi
 Dashboard et statistiques ; CRUD freelances, catégories et services ; consultation des commandes et modification des statuts ; images et liens sociaux.
 
 ## Contraintes techniques
-PHP 8+, MySQL, PDO et requêtes préparées, HTML5/CSS3/JavaScript responsive, XAMPP/Apache, Git/GitHub. Hors MVP : inscription publique, paiement, messagerie, application mobile séparée.
+PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
+Laravel Sanctum, PHPUnit et Git. Hors MVP : inscription publique, paiement,
+messagerie, application mobile séparée.
 
 ---
 
@@ -120,7 +132,9 @@ flowchart LR
 
 # Conception
 
-Architecture PHP/PDO en pages d'administration, validation serveur, requêtes préparées, UI kit responsive et user flows documentés dans `docs/conception/`.
+Architecture Laravel 13 : routes, contrôleurs, vues Blade et accès MySQL ;
+sécurité native, Sanctum, UI kit responsive et user flows documentés dans
+`docs/conception/`.
 
 ---
 
@@ -168,7 +182,8 @@ Filtres, suppressions sûres.
 Tests, polish, rapport et présentation finale.
 
 ## État d'avancement honnête
-Sprint 0 documentaire terminé ; code PHP existant à pousser dans le dépôt et installation XAMPP à vérifier de bout en bout.
+Socle Laravel 13 présent dans `src/` ; les fonctionnalités métier restent à
+réaliser sprint par sprint et à valider avec MySQL 8.0.
 
 ---
 

@@ -1,3 +1,5 @@
 # Conception
 
-Architecture PHP/PDO en pages d'administration, validation serveur, requêtes préparées, UI kit responsive et user flows documentés dans `docs/conception/`.
+Architecture Laravel 13 : routes, contrôleurs, vues Blade et accès MySQL ;
+sécurité native, Sanctum, UI kit responsive et user flows documentés dans
+`docs/conception/`.
