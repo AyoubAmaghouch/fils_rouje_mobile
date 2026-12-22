@@ -396,6 +396,20 @@ Aujourd'hui, la gestion des freelances et de leurs prestations reste **dispersé
 
 ---
 
+<!-- _class: compact -->
+
+## Personas
+
+| Persona | Profil | Objectif | Frustration | Besoin principal |
+|---|---|---|---|---|
+| **Nadia, 29 ans** | Administratrice de la plateforme | Gérer freelances, services et commandes sans rien perdre | Informations dispersées, commandes oubliées | Un back-office centralisé avec dashboard et statuts clairs |
+| **Yassine, 27 ans** | Freelance en design graphique | Présenter une offre à jour et recevoir des commandes | Profil et tarifs parfois obsolètes | Des informations exactes, mises à jour rapidement |
+| **Samira, 34 ans** | Responsable des commandes | Suivre chaque commande jusqu'à sa livraison | Statuts ambigus, suivi manuel | Un suivi fiable : en attente, en cours, terminée |
+
+**Point commun** · Tous ont besoin d'une information unique, exacte et retrouvable en quelques clics.
+
+---
+
 <!-- _class: statement -->
 
 ## Définition du problème
