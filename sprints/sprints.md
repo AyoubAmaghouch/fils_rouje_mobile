@@ -1,23 +1,20 @@
-# Planification des sprints
 
-Ce document suit les sprints du projet Gestion de Freelances. Les prochains sprints seront ajoutés après validation de leur périmètre.
+# Planification des Sprints
+
+Ce document enregistre les sprints du projet. Les sprints suivants seront ajoutés ultérieurement, après chaque session de planification. Pour le moment, seul le Sprint 1 est actif avec la description détaillée du sprint actuel ci-dessous.
 
 ---
 
-## Sprint 0 : Cadrage et préparation
-
-- **Statut :** En cours de préparation
-- **Branche Git :** `sprint0`
-- **Objectif :** préparer le dépôt, clarifier les besoins d'administration, documenter le modèle relationnel et vérifier l'environnement PHP/MySQL.
-- **Activités :**
-  - Organiser la documentation et les dossiers pédagogiques.
-  - Définir les besoins du dashboard et des modules CRUD.
-  - Vérifier les tables `freelance`, `categorie_service`, `service` et `commande`.
-  - Tester la connexion PDO et les pages PHP existantes.
-  - Préparer les maquettes, le backlog et les critères de validation.
-
-## Sprint 1 : Finalisation des modules d'administration
-
-- **Statut :** À planifier
-- **Objectif :** finaliser et valider les parcours d'ajout, de consultation, de modification et de suppression des entités.
-- **Périmètre envisagé :** freelances, catégories, services, commandes, validation des données et uploads d'images.
+## Sprint 1 : Initialisation, Cadrage & Première Fonctionnalité Laravel 12
+- **Statut** : Actif
+- **Branche Git** : `sprint1`
+- **Objectif pédagogique** : Au terme de la session, l'apprenant est capable d'initialiser un dépôt distant avec GitHub CLI, d'outiller l'environnement avec un Agent IA et un catalogue de missions, de formaliser le processus de développement et le flux de travail, de cadrer le projet sous gouvernance Scrum, de modéliser le diagramme de contexte et les cas d'utilisation avec Mermaid, de gérer les tâches via le dossier `issues/`, et de développer sous Laravel 12 une page de consultation détaillée d'un article selon une architecture 2 couches (Contrôleur mince -> Classe Service) avec gabarit Blade responsive et gestion de l'erreur 404.
+- **Déroulement (Vue d'ensemble du travail de la session)** :
+  - Initialiser le projet et publier sur GitHub.
+  - Outiller l'environnement avec un Agent IA et son catalogue de missions.
+  - Formaliser le flux de travail d'ingénierie.
+  - Cadrer le périmètre sous gouvernance Scrum.
+  - Modéliser le contexte et les cas d'utilisation avec Mermaid.
+  - Structurer le Product Backlog et les issues dans `issues/`.
+  - Concevoir l'architecture en 2 couches (Contrôleur mince -> Classe Service).
+  - Implémenter la consultation d'un article sous Laravel 12 (gabarit Blade responsive et gestion 404).

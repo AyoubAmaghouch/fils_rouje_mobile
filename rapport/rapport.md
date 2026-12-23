@@ -1,4 +1,8 @@
-# Rapport de projet - Gestion de Freelances
+# Rapport de Projet : Blog des Lauréats
+
+> Document consolidé généré automatiquement.
+
+> Date de génération : 2026-11-20
 
 # Remerciements
 Je tiens à exprimer ma profonde et sincère gratitude envers toutes les personnes qui ont contribué, de près ou de loin, à l'aboutissement de ce projet de fin d'études. Ce travail n'aurait pu voir le jour sans leur précieux concours, leur engagement et leur bienveillance.
@@ -42,60 +46,79 @@ Merci à tous.
 
 # Introduction
 
-Gestion de Freelances est une application web d'administration réalisée avec PHP et MySQL. Elle permet de gérer les informations des freelances, leurs services, les catégories de services et les commandes.
+Le **Blog des Lauréats** est un projet pédagogique réalisé dans le cadre de la formation développeur web à Solicode Tanger. Il vise à mettre en valeur les parcours professionnels des lauréats et à partager leurs expériences avec les apprenants actuels.
 
-Le projet utilise PDO pour accéder à la base de données et des pages HTML/CSS pour fournir une interface d'administration.
+L'application permettra principalement de consulter les articles publiés, d'afficher le profil des auteurs et d'administrer les contenus selon les rôles attribués.
+
+Les principaux acteurs sont le lauréat, qui partage son expérience, l'apprenant, qui découvre les parcours professionnels, le formateur, qui accompagne et encadre les apprenants, le recruteur, qui consulte les profils pour évaluer les compétences, et l'administrateur, qui gère la plateforme.
+
+Le projet est conduit progressivement avec les méthodes Scrum et 2TUP : l'analyse fonctionnelle décrit les besoins des utilisateurs, tandis que l'analyse technique définit les choix d'architecture et les technologies.
 
 # Contexte du projet
 
-Le projet répond au besoin de centraliser les données de freelances et de leurs prestations. L'administrateur dispose d'un espace unique pour maintenir les profils, les catégories, les services et les commandes.
+Solicode Tanger forme des apprenants aux métiers du développement numérique. À la fin de leur parcours, les lauréats possèdent des retours d'expérience utiles pour les promotions suivantes. Le Blog des Lauréats répond au besoin de rendre ces témoignages accessibles, structurés et durables.
 
-La base de données `freelance` organise ces informations autour de quatre entités relationnelles et de leurs clés étrangères.
+Les utilisateurs concernés sont les lauréats, les apprenants, les formateurs, les recruteurs et les administrateurs du blog. Le projet doit faciliter la consultation des articles, la publication de contenus professionnels, l'accompagnement pédagogique et la gestion administrative de la plateforme.
 
 # Cahier des charges
 
 ## Objectifs fonctionnels
 
-- Afficher les statistiques principales sur le dashboard.
-- Ajouter, consulter, modifier et supprimer les freelances.
-- Gérer les catégories de services.
-- Gérer les services et leurs liens vers les freelances et catégories.
-- Consulter les commandes et modifier leur statut.
-- Gérer les images et les liens sociaux des freelances.
+- Permettre à chaque acteur d'accéder aux fonctionnalités correspondant à son rôle.
+- Consulter la liste des articles publiés.
+- Consulter le détail d'un article.
+- Présenter les lauréats auteurs, leurs parcours et leurs expériences professionnelles.
+- Permettre aux lauréats autorisés de rédiger et publier des articles.
+- Permettre aux apprenants de consulter les articles et les profils des lauréats.
+- Permettre aux formateurs de suivre les contenus destinés aux apprenants.
+- Permettre aux recruteurs de consulter les profils pour évaluer les parcours professionnels.
+- Permettre aux administrateurs de gérer les utilisateurs, les articles et les catégories.
+- Afficher une page d'erreur adaptée lorsqu'un article n'existe pas.
 
 ## Contraintes techniques
 
-- PHP 8 ou supérieur, sans framework PHP.
-- MySQL avec accès PDO et requêtes préparées.
-- HTML5, CSS3 et JavaScript lorsque nécessaire.
-- Validation des formulaires et échappement des données affichées.
-- Upload d'images avec vérification du type et de la taille.
-- Interface d'administration responsive.
-
-## Hors périmètre
-
-- Espace client, inscription et connexion client.
-- Paiement en ligne.
-- Marketplace publique.
-- Messagerie instantanée.
+- Utiliser PHP, Laravel et une architecture MVC.
+- Utiliser Blade pour les vues.
+- Utiliser MySQL pour la persistance des données dans la version complète.
+- Produire une interface responsive.
+- Respecter les règles d'authentification et d'autorisation définies pour les rôles.
+- Documenter les travaux avec Markdown, Mermaid et les outils de présentation du dépôt.
 
 # Méthodologie de travail
 
-# Méthode Scrum
+# Méthode de travail
 
-Le travail est organisé en sprints avec un objectif, un backlog priorisé et des critères de validation. Le Sprint 0 prépare le cadrage, le modèle de données et l'environnement de développement. Les sprints suivants sont planifiés après validation du Product Owner.
+## La méthode SCRUM
 
-Les tâches sont suivies dans `issues/`, le backlog produit est maintenu dans `scrum/product-backlog.md` et la planification détaillée se trouve dans `sprints/`.
+La méthodologie Scrum permet de gérer le développement du Blog des Lauréats de manière flexible et progressive. Le projet est découpé en sprints, puis les fonctionnalités sont priorisées, réalisées, vérifiées et intégrées selon les résultats obtenus.
+
+![Méthodologie Scrum](assets/scrum.png)
+
+*Figure 3 : La méthode SCRUM*
+
+**Principe Scrum :**
+
+- **Transparence** : visibilité complète sur les tâches, les objectifs et l'avancement du projet pour toute l'équipe.
+- **Inspection** : évaluation régulière à la fin de chaque sprint afin d'identifier les erreurs, les blocages et les axes d'amélioration.
+- **Adaptation** : ajustement du plan de travail en fonction des retours et des résultats obtenus lors des sprints.
+
+**Organisation du projet en sprints :**
+
+### Sprint 1 : initialisation et première fonctionnalité
+
+Le Sprint 1 comprend l'initialisation du dépôt, la configuration de l'environnement, le cadrage du projet, la modélisation fonctionnelle, la gestion du backlog et l'implémentation de la consultation détaillée d'un article.
+
+L'architecture retenue pour cette première fonctionnalité sépare un contrôleur Laravel mince d'une classe Service contenant la logique de récupération de l'article. Une vue Blade présente les informations et une réponse HTTP adaptée est affichée lorsque l'article n'existe pas.
 
 # Design thinking
 
-Ainsi, l'adoption de Scrum permet d'assurer une organisation progressive du travail autour du Gestion de Freelances. La collaboration, les revues de sprint et les ajustements réguliers servent à maintenir l'application alignée avec les besoins de ses utilisateurs.
+Ainsi, l'adoption de Scrum permet d'assurer une organisation progressive du travail autour du Blog des Lauréats. La collaboration, les revues de sprint et les ajustements réguliers servent à maintenir l'application alignée avec les besoins de ses utilisateurs.
 
 ## Design thinking
 
 Le Design Thinking est une approche de résolution de problèmes centrée sur l’humain. Elle vise à comprendre en profondeur les besoins réels des utilisateurs afin de concevoir des solutions innovantes, utiles et adaptées. Cette méthode est largement utilisée dans les domaines du design, de la technologie, de l’éducation et de l’innovation pour répondre à des problématiques complexes.
 
-![Design Thinking](../assets/design_thinking.jpg)
+![Design Thinking](assets/design_thinking.jpg)
 
 *Figure : Méthodologie Design Thinking*
 
@@ -120,21 +143,40 @@ Le Design Thinking est donc une méthode structurée et flexible qui permet de t
 
 # Planification
 
-# Empathie
+# Carte d'empathie
+## Persona
 
-L'analyse se concentre sur les personnes impliquées dans l'administration :
+## Apprenant
 
-- L'administrateur veut gérer les données sans erreur et accéder rapidement à chaque module.
-- Le freelance veut que son profil, ses liens et ses services soient présentés fidèlement.
-- Le responsable des commandes veut retrouver chaque prestation et mettre à jour son statut.
+- **Voit** : des articles techniques, des témoignages et les parcours des lauréats.
+- **Entend** : les conseils des formateurs et les expériences de professionnels ayant terminé la formation.
+- **Pense** : aux compétences nécessaires pour réussir sa formation et son insertion professionnelle.
+- **Ressent** : le besoin d'exemples concrets, clairs et inspirants.
 
-Les besoins, difficultés et opportunités sont détaillés dans [la carte d'empathie](../../docs/analyse/empathie.md).
+## Lauréat
+
+- **Voit** : une plateforme permettant de présenter ses réalisations.
+- **Entend** : l'intérêt des apprenants et des recruteurs pour son parcours.
+- **Pense** : à transmettre une expérience professionnelle utile.
+- **Ressent** : le besoin d'une interface simple pour publier ses articles.
+
+## Formateur
+
+- **Voit** : les ressources utilisées pour accompagner les apprenants.
+- **Pense** : à la qualité pédagogique et à la pertinence des contenus.
+- **Ressent** : le besoin de pouvoir orienter les apprenants vers des témoignages adaptés.
+
+## Recruteur
+
+- **Voit** : les parcours, compétences et expériences des lauréats.
+- **Pense** : à l'adéquation du profil avec ses besoins professionnels.
+- **Ressent** : le besoin d'informations fiables et faciles à consulter.
 
 # Définition du problème
 
-Les informations des freelances, services, catégories et commandes doivent rester cohérentes et faciles à administrer. Sans interface centralisée, les mises à jour sont plus lentes et les relations entre les données risquent d'être incorrectes.
+Les expériences des lauréats ne sont pas suffisamment centralisées et faciles à consulter. Les apprenants doivent pouvoir s'inspirer de parcours réels, les formateurs doivent disposer de références professionnelles pertinentes, et les recruteurs doivent pouvoir évaluer rapidement les profils publiés.
 
-Gestion de Freelances répond à ce besoin avec un espace d'administration PHP/MySQL organisé autour des quatre entités principales.
+Le Blog des Lauréats vise à résoudre ce problème en proposant une plateforme de publication et de consultation structurée autour de cinq acteurs : le lauréat, l'apprenant, le formateur, le recruteur et l'administrateur.
 
 # Idéation
 
@@ -142,12 +184,35 @@ Gestion de Freelances répond à ce besoin avec un espace d'administration PHP/M
 
 ```mermaid
 flowchart LR
+    Laureat[Lauréat]
+    Apprenant[Apprenant]
+    Formateur[Formateur]
+    Recruteur[Recruteur]
     Admin[Administrateur]
-    Admin --> Dashboard[Consulter le dashboard]
-    Admin --> Freelances[Gérer les freelances]
-    Admin --> Categories[Gérer les catégories]
-    Admin --> Services[Gérer les services]
-    Admin --> Commandes[Consulter et mettre à jour les commandes]
+
+    UC1[Consulter les articles]
+    UC2[Consulter le profil d'un lauréat]
+    UC3[Rédiger et publier un article]
+    UC4[Suivre les ressources pédagogiques]
+    UC5[Évaluer les parcours professionnels]
+    UC6[Gérer les utilisateurs]
+    UC7[Gérer les articles]
+    UC8[Gérer les catégories]
+
+    Apprenant --> UC1
+    Apprenant --> UC2
+    Laureat --> UC1
+    Laureat --> UC2
+    Laureat --> UC3
+    Formateur --> UC1
+    Formateur --> UC2
+    Formateur --> UC4
+    Recruteur --> UC1
+    Recruteur --> UC2
+    Recruteur --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
 ```
 
 # Conception
@@ -160,4 +225,5 @@ flowchart LR
 
 # Interfaces
 
-# Chapitre 2 : Conclusion
+# Conclusion
+

@@ -1,42 +1,42 @@
-# Justification de la stack technique - Gestion de Freelances
+# Justification de la Stack Technique – Blog des Lauréats
 
-## 1. Backend : PHP 8
-
-PHP 8 est utilisé pour l'administration. Les opérations CRUD sont organisées dans des pages PHP simples et adaptées à un projet étudiant.
+## 1. Backend : Laravel
+Laravel est choisi pour son architecture MVC qui facilite l'organisation et la maintenance du code. Il propose Eloquent pour gérer les données, Blade pour les vues et des mécanismes de sécurité intégrés comme CSRF, la validation et les middlewares.
 
 ## 2. Base de données : MySQL
+MySQL est retenu pour sa gestion relationnelle des données, son intégrité référentielle et ses transactions ACID. Il s'intègre facilement avec Laravel grâce à PDO et Eloquent.
 
-MySQL est utilisé pour stocker les freelances, catégories, services et commandes. Les clés primaires et étrangères assurent l'intégrité des relations.
+## 3. Frontend : Tailwind CSS et Preline UI
+Tailwind CSS permet de créer des interfaces modernes et responsive adaptées aux mobiles et aux ordinateurs. Preline UI fournit des composants prêts à l'emploi qui accélèrent le développement.
 
-## 3. Accès aux données : PDO
+## 4. Interactivité : Alpine.js
+Alpine.js permet d'ajouter des interactions simples comme les menus déroulants et les fenêtres modales. Il s'intègre facilement avec Blade sans nécessiter une architecture SPA.
 
-PDO permet une connexion sécurisée à MySQL. Toutes les données reçues des formulaires sont utilisées dans des requêtes préparées.
+## 5. Application Mobile : NativePHP
+NativePHP for Mobile permet de transformer un projet Laravel en application mobile native Android. Il facilite la réutilisation du code métier, des modèles et des vues compatibles avec l'environnement mobile.
 
-## 4. Frontend : HTML5, CSS3 et JavaScript
+Le choix de NativePHP évite de développer une application séparée avec Flutter ou React Native pour un besoin limité à la consultation et à la lecture des articles.
 
-HTML5 structure les pages, CSS3 crée une interface responsive et JavaScript gère les interactions simples comme les confirmations de suppression.
+## 6. Tests et Qualité : TDD
+L'approche TDD consiste à écrire les tests avant le développement :
 
-## 5. Modélisation
+- **Red :** écrire un test qui échoue.
+- **Green :** développer le code nécessaire.
+- **Refactor :** améliorer le code.
 
-Les relations du système sont représentées avec des diagrammes Mermaid ou UML :
+PHPUnit ou Pest seront utilisés pour vérifier le bon fonctionnement des fonctionnalités et limiter les erreurs.
 
-- Freelance 1,N Service.
-- Catégorie 1,N Service.
-- Service 1,N Commande.
+## 7. Environnement de Développement
+L'environnement repose sur :
 
-## 6. Qualité et sécurité
+- Windows et PowerShell : exécution des commandes.
+- PHP et Composer : développement backend.
+- Node.js et npm : gestion des dépendances frontend.
+- Android Studio : émulateur et SDK Android.
+- Git : gestion des versions et collaboration.
+- Agent IA : assistance au développement, à la correction des erreurs et à la génération de tests.
 
-- Validation des champs obligatoires.
-- Échappement des données affichées.
-- Requêtes préparées.
-- Vérification des images uploadées.
-- `php -l` pour vérifier la syntaxe PHP.
-- Confirmation avant suppression.
+## Conclusion
+La stack Laravel, MySQL, Tailwind CSS, Preline UI et Alpine.js garantit une application structurée, sécurisée et responsive. NativePHP permet d'étendre le projet vers Android tout en favorisant la réutilisation du code existant.
 
-## 7. Environnement
-
-- Windows ou XAMPP.
-- Apache.
-- PHP 8.
-- MySQL.
-- Git et GitHub.
+Cette stack répond aux besoins fonctionnels et techniques du Blog des Lauréats tout en facilitant sa maintenance et son évolution.

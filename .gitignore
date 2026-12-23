@@ -1,6 +1,30 @@
+# Windows
 Thumbs.db
 Desktop.ini
-.DS_Store
+
+# Node.js
+node_modules/
+npm-debug.log*
+dist/
+build/
+
+# Composer
+/vendor/
+composer.phar
+
+# Laravel
+.env
+.env.*
+!.env.example
+/storage/*.key
+/public/storage
+
+# Logs
+*.log
+
+# IDE
 .idea/
 .vscode/
-*.log
+
+# OS
+.DS_Store

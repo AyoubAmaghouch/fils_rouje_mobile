@@ -1,5 +1,5 @@
 # Définition du problème
 
-Les informations des freelances, services, catégories et commandes doivent rester cohérentes et faciles à administrer. Sans interface centralisée, les mises à jour sont plus lentes et les relations entre les données risquent d'être incorrectes.
+Les expériences des lauréats ne sont pas suffisamment centralisées et faciles à consulter. Les apprenants doivent pouvoir s'inspirer de parcours réels, les formateurs doivent disposer de références professionnelles pertinentes, et les recruteurs doivent pouvoir évaluer rapidement les profils publiés.
 
-Gestion de Freelances répond à ce besoin avec un espace d'administration PHP/MySQL organisé autour des quatre entités principales.
+Le Blog des Lauréats vise à résoudre ce problème en proposant une plateforme de publication et de consultation structurée autour de cinq acteurs : le lauréat, l'apprenant, le formateur, le recruteur et l'administrateur.
