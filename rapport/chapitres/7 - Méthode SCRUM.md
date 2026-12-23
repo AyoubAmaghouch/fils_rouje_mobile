@@ -1,7 +1,5 @@
-# Méthode de travail
+# Méthode Scrum
 
-## La méthode SCRUM
-Product Backlog priorisé en user stories, sprints courts livrant un incrément fonctionnel, revue et rétrospective à chaque sprint.
+Le travail est organisé en sprints avec un objectif, un backlog priorisé et des critères de validation. Le Sprint 0 prépare le cadrage, le modèle de données et l'environnement de développement. Les sprints suivants sont planifiés après validation du Product Owner.
 
-### Organisation du projet en six sprints
-Sprint 0 fondations ; Sprint 1 freelances et catégories ; Sprint 2 services ; Sprint 3 commandes et dashboard ; Sprint 4 recherche et sécurité ; Sprint 5 tests et finalisation.
+Les tâches sont suivies dans `issues/`, le backlog produit est maintenu dans `scrum/product-backlog.md` et la planification détaillée se trouve dans `sprints/`.

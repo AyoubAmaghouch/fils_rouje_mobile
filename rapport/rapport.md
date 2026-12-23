@@ -1,200 +1,163 @@
-# Rapport de Projet : Gestion de Freelances
-
----
-
-
-
----
+# Rapport de projet - Gestion de Freelances
 
 # Remerciements
+Je tiens à exprimer ma profonde et sincère gratitude envers toutes les personnes qui ont contribué, de près ou de loin, à l'aboutissement de ce projet de fin d'études. Ce travail n'aurait pu voir le jour sans leur précieux concours, leur engagement et leur bienveillance.
 
-Je remercie l'équipe pédagogique de Solicode Tanger, mon formateur et les personnes qui m'ont aidé à cadrer ce projet fil rouge, ainsi que les freelances dont les besoins ont inspiré les personas de Gestion de Freelances.
+En premier lieu, j'adresse mes remerciements les plus chaleureux à M. ES-SARRAJ Fouad., mon encadrante pédagogique, dont les conseils avisés, la rigueur scientifique et la disponibilité permanente ont été des guides indispensables tout au long de la conduite de ce projet. Ses orientations méthodologiques et ses retours critiques ont considérablement enrichi la qualité de ce travail.
 
----
+Je remercie également l'ensemble du corps professoral et administratif de Solicode pour la qualité de la formation dispensée, qui m'a fourni les outils conceptuels et techniques nécessaires à la réalisation de ce projet. Chaque cours, chaque atelier pratique et chaque projet académique ont contribué à forger les compétences mobilisées dans ce mémoire.
+
+Ma reconnaissance va également à mes camarades de promotion pour les échanges intellectuels fructueux, l'entraide permanente et le partage de connaissances qui ont caractérisé notre cohabitation académique. Ces interactions ont nourri ma réflexion et stimulé ma créativité tout au long du processus de développement.
+
+Enfin, je ne saurais clore ces remerciements sans exprimer ma profonde gratitude envers ma famille, dont le soutien moral et matériel m'a permis de mener mes études dans les meilleures conditions possibles. Leur foi en mes capacités a été le moteur de ma persévérance.
+
+Merci à tous.
 
 # Table des matières
 
-1. Remerciements
-2. Table des matières
-3. Introduction
-4. Contexte du projet
-5. Cahier des charges
-6. Méthodologie de travail
-7. Méthode SCRUM
-8. Design thinking
-9. Planification
-10. Carte d'empathie
-11. Définition du problème
-12. Idéation
-13. Diagramme de cas d'utilisation
-14. Conception
-15. Diagramme de classes
-16. Maquettes
-17. Réalisation
-18. Interfaces
-19. Conclusion
-
----
+- [Remerciements](#remerciements)
+- [Introduction](#introduction)
+- [Contexte du projet](#contexte-du-projet)
+- [Cahier des charges](#cahier-des-charges)
+- [Méthodologie de travail](#methodologie-de-travail)
+- [Méthode de travail](#methode-de-travail)
+- [Design thinking](#design-thinking)
+- [Planification](#planification)
+- [Branche fonctionnelle](#branche-fonctionnelle)
+- [Carte d'empathie](#carte-dempathie)
+- [Définition du problème](#definition-du-probleme)
+- [Idéation](#ideation)
+- [Diagramme de cas d'utilisation](#diagramme-de-cas-dutilisation)
+- [Branche technique](#branche-technique)
+- [Stack technologique](#stack-technologique)
+- [Architecture du système](#architecture-du-systeme)
+- [Prototype (fonctionnalités, classes)](#prototype-fonctionnalites-classes)
+- [Conception](#conception)
+- [Diagramme de classes](#diagramme-de-classes)
+- [Maquettes](#maquettes)
+- [Réalisation](#realisation)
+- [Interfaces](#interfaces)
+- [Méthode agile 2TUP](#23-2tup)
+- [Conclusion](#conclusion)
 
 # Introduction
 
-Gestion de Freelances est une application d'administration construite avec
-PHP 8.5, Laravel 13 et MySQL 8.0. Elle centralise les profils des freelances,
-les catégories de services, les services proposés et les commandes. Ce
-rapport présente le cadrage, la conception et la réalisation par sprints du
-projet fil rouge.
+Gestion de Freelances est une application web d'administration réalisée avec PHP et MySQL. Elle permet de gérer les informations des freelances, leurs services, les catégories de services et les commandes.
 
----
+Le projet utilise PDO pour accéder à la base de données et des pages HTML/CSS pour fournir une interface d'administration.
 
 # Contexte du projet
 
-Projet fil rouge mobile, Solicode Tanger, développement web et mobile. Le besoin : remplacer la gestion dispersée des freelances et de leurs prestations par un back-office unique, simple et fiable.
+Le projet répond au besoin de centraliser les données de freelances et de leurs prestations. L'administrateur dispose d'un espace unique pour maintenir les profils, les catégories, les services et les commandes.
 
----
+La base de données `freelance` organise ces informations autour de quatre entités relationnelles et de leurs clés étrangères.
 
 # Cahier des charges
 
 ## Objectifs fonctionnels
-Dashboard et statistiques ; CRUD freelances, catégories et services ; consultation des commandes et modification des statuts ; images et liens sociaux.
+
+- Afficher les statistiques principales sur le dashboard.
+- Ajouter, consulter, modifier et supprimer les freelances.
+- Gérer les catégories de services.
+- Gérer les services et leurs liens vers les freelances et catégories.
+- Consulter les commandes et modifier leur statut.
+- Gérer les images et les liens sociaux des freelances.
 
 ## Contraintes techniques
-PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
-Laravel Sanctum, PHPUnit et Git. Hors MVP : inscription publique, paiement,
-messagerie, application mobile séparée.
 
----
+- PHP 8 ou supérieur, sans framework PHP.
+- MySQL avec accès PDO et requêtes préparées.
+- HTML5, CSS3 et JavaScript lorsque nécessaire.
+- Validation des formulaires et échappement des données affichées.
+- Upload d'images avec vérification du type et de la taille.
+- Interface d'administration responsive.
+
+## Hors périmètre
+
+- Espace client, inscription et connexion client.
+- Paiement en ligne.
+- Marketplace publique.
+- Messagerie instantanée.
 
 # Méthodologie de travail
 
-Approche Agile/Scrum, Design Thinking pour l'analyse des besoins, modélisation UML/Mermaid, développement incrémental sprint par sprint avec revue et rétrospective.
+# Méthode Scrum
 
----
+Le travail est organisé en sprints avec un objectif, un backlog priorisé et des critères de validation. Le Sprint 0 prépare le cadrage, le modèle de données et l'environnement de développement. Les sprints suivants sont planifiés après validation du Product Owner.
 
-# Méthode de travail
-
-## La méthode SCRUM
-Product Backlog priorisé en user stories, sprints courts livrant un incrément fonctionnel, revue et rétrospective à chaque sprint.
-
-### Organisation du projet en six sprints
-Sprint 0 fondations ; Sprint 1 freelances et catégories ; Sprint 2 services ; Sprint 3 commandes et dashboard ; Sprint 4 recherche et sécurité ; Sprint 5 tests et finalisation.
-
----
+Les tâches sont suivies dans `issues/`, le backlog produit est maintenu dans `scrum/product-backlog.md` et la planification détaillée se trouve dans `sprints/`.
 
 # Design thinking
 
-## Les étapes du Design Thinking
-Empathie (personas Nadia, Yassine, Samira), définition du problème, idéation, prototypage (maquette du dashboard), test et ajustement avec le Product Owner.
+Ainsi, l'adoption de Scrum permet d'assurer une organisation progressive du travail autour du Gestion de Freelances. La collaboration, les revues de sprint et les ajustements réguliers servent à maintenir l'application alignée avec les besoins de ses utilisateurs.
 
----
+## Design thinking
+
+Le Design Thinking est une approche de résolution de problèmes centrée sur l’humain. Elle vise à comprendre en profondeur les besoins réels des utilisateurs afin de concevoir des solutions innovantes, utiles et adaptées. Cette méthode est largement utilisée dans les domaines du design, de la technologie, de l’éducation et de l’innovation pour répondre à des problématiques complexes.
+
+![Design Thinking](../assets/design_thinking.jpg)
+
+*Figure : Méthodologie Design Thinking*
+
+Le Design Thinking est particulièrement utilisé pour :
+
+- Encourager la créativité et l’innovation dans la conception de solutions ;
+- Proposer des réponses réellement adaptées aux besoins des utilisateurs ;
+- Favoriser la collaboration entre différentes équipes de travail ;
+- Résoudre des problèmes complexes ou mal définis de manière structurée.
+
+## Les étapes du Design Thinking
+
+Le processus du Design Thinking se compose de plusieurs étapes essentielles :
+
+- **Empathie (Empathize)** : cette étape consiste à comprendre l’utilisateur en l’observant, en l’interrogeant et en analysant son comportement. L’objectif est d’identifier ses besoins, ses attentes et ses difficultés réelles.
+- **Définition du problème (Define)** : elle permet de regrouper les informations collectées afin de formuler un problème clair et centré sur l’utilisateur, souvent exprimé sous forme de question comme : « Comment pourrions-nous améliorer… ? »
+- **Idéation (Ideate)** : cette phase consiste à générer un maximum d’idées possibles sans jugement, en utilisant des techniques comme le brainstorming ou le mind mapping afin de stimuler la créativité.
+- **Prototype** : elle consiste à créer une version simplifiée de la solution proposée (maquette, interface ou modèle) afin de tester rapidement les idées.
+- **Test** : cette dernière étape permet de tester le prototype auprès des utilisateurs, de recueillir leurs retours et d’améliorer la solution en fonction des résultats obtenus.
+
+Le Design Thinking est donc une méthode structurée et flexible qui permet de transformer une idée en solution concrète en mettant toujours l’utilisateur au centre du processus.
 
 # Planification
 
-Six sprints, 14 user stories priorisées Must/Should/Could Have. Le Sprint 0 livre cadrage, conception, maquette et backlog ; les CRUD arrivent aux sprints 1 à 3.
+# Empathie
 
----
+L'analyse se concentre sur les personnes impliquées dans l'administration :
 
-# Carte d'empathie
+- L'administrateur veut gérer les données sans erreur et accéder rapidement à chaque module.
+- Le freelance veut que son profil, ses liens et ses services soient présentés fidèlement.
+- Le responsable des commandes veut retrouver chaque prestation et mettre à jour son statut.
 
-## Persona
-### Nadia, l'administratrice
-Dit : « Où est la dernière commande ? » Fait : jongle entre fichiers et messages. Pense : une suppression peut casser des liens. Ressent : stress devant une commande oubliée. Pains : information dispersée. Gains : tout retrouver au même endroit.
-
-### Samira, suivi des commandes
-Pains : statuts peu lisibles. Gains : badges clairs et filtres rapides.
-
----
+Les besoins, difficultés et opportunités sont détaillés dans [la carte d'empathie](../../docs/analyse/empathie.md).
 
 # Définition du problème
 
-L'administrateur a besoin d'un endroit unique et fiable pour gérer freelances, services et commandes, parce que l'information dispersée crée des erreurs, des profils obsolètes et des commandes oubliées.
+Les informations des freelances, services, catégories et commandes doivent rester cohérentes et faciles à administrer. Sans interface centralisée, les mises à jour sont plus lentes et les relations entre les données risquent d'être incorrectes.
 
----
+Gestion de Freelances répond à ce besoin avec un espace d'administration PHP/MySQL organisé autour des quatre entités principales.
 
 # Idéation
-
-Idées retenues : dashboard de statistiques, CRUD par entité, services rattachés à un freelance et une catégorie, badges de statut, upload d'images contrôlé, recherche et filtres. Idées écartées du MVP : marketplace publique et paiement.
-
----
 
 # Diagramme de cas d'utilisation
 
 ```mermaid
 flowchart LR
-  Admin([Administrateur]) --> D[Consulter le dashboard]
-  Admin --> F[Gérer les freelances]
-  Admin --> C[Gérer les catégories]
-  Admin --> S[Gérer les services]
-  Admin --> O[Consulter les commandes]
-  Admin --> T[Changer le statut d'une commande]
+    Admin[Administrateur]
+    Admin --> Dashboard[Consulter le dashboard]
+    Admin --> Freelances[Gérer les freelances]
+    Admin --> Categories[Gérer les catégories]
+    Admin --> Services[Gérer les services]
+    Admin --> Commandes[Consulter et mettre à jour les commandes]
 ```
-
----
 
 # Conception
 
-Architecture Laravel 13 : routes, contrôleurs, vues Blade et accès MySQL ;
-sécurité native, Sanctum, UI kit responsive et user flows documentés dans
-`docs/conception/`.
-
----
-
 # Diagramme de classes
-
-```mermaid
-classDiagram
-  Freelance "1" --> "N" Service
-  CategorieService "1" --> "N" Service
-  Service "1" --> "N" Commande
-  class Freelance { +id +nom +email +telephone +photo +liensSociaux }
-  class CategorieService { +id +nom +description +image }
-  class Service { +id +titre +description +prix +image }
-  class Commande { +id +date +montant +statut }
-```
-
-Les champs exacts sont portés par le script `database.sql` du projet.
-
----
 
 # Maquettes
 
-Maquette HTML responsive du dashboard dans `docs/conception/maquettes/index.html` : navigation latérale, cartes statistiques et tableau des dernières commandes avec badges de statut.
-
----
-
 # Réalisation
-
-## Sprint 0 — Fondations
-Cadrage, analyse, conception, maquette, backlog, rapport et présentation.
-
-## Sprint 1 — Freelances et catégories
-CRUD complet des deux entités.
-
-## Sprint 2 — Services
-CRUD services liés à un freelance et une catégorie, upload sécurisé.
-
-## Sprint 3 — Commandes et dashboard
-Consultation, statuts et statistiques.
-
-## Sprint 4 — Recherche et qualité
-Filtres, suppressions sûres.
-
-## Sprint 5 — Finalisation
-Tests, polish, rapport et présentation finale.
-
-## État d'avancement honnête
-Socle Laravel 13 présent dans `src/` ; les fonctionnalités métier restent à
-réaliser sprint par sprint et à valider avec MySQL 8.0.
-
----
 
 # Interfaces
 
-Dashboard, listes et formulaires CRUD, détail de commande : interface responsive décrite par l'UI kit et la maquette Sprint 0.
-
----
-
-# Conclusion
-
-### Une base claire, construite progressivement.
-
-Gestion de Freelances dispose d'un cadrage complet et d'un backlog priorisé pour livrer le MVP sprint après sprint : un back-office simple, cohérent et extensible.
+# Chapitre 2 : Conclusion

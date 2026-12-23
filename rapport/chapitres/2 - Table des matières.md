@@ -1,21 +1,26 @@
 # Table des matières
 
-1. Remerciements
-2. Table des matières
-3. Introduction
-4. Contexte du projet
-5. Cahier des charges
-6. Méthodologie de travail
-7. Méthode SCRUM
-8. Design thinking
-9. Planification
-10. Carte d'empathie
-11. Définition du problème
-12. Idéation
-13. Diagramme de cas d'utilisation
-14. Conception
-15. Diagramme de classes
-16. Maquettes
-17. Réalisation
-18. Interfaces
-19. Conclusion
+- [Remerciements](#remerciements)
+- [Introduction](#introduction)
+- [Contexte du projet](#contexte-du-projet)
+- [Cahier des charges](#cahier-des-charges)
+- [Méthodologie de travail](#methodologie-de-travail)
+- [Méthode de travail](#methode-de-travail)
+- [Design thinking](#design-thinking)
+- [Planification](#planification)
+- [Branche fonctionnelle](#branche-fonctionnelle)
+- [Carte d'empathie](#carte-dempathie)
+- [Définition du problème](#definition-du-probleme)
+- [Idéation](#ideation)
+- [Diagramme de cas d'utilisation](#diagramme-de-cas-dutilisation)
+- [Branche technique](#branche-technique)
+- [Stack technologique](#stack-technologique)
+- [Architecture du système](#architecture-du-systeme)
+- [Prototype (fonctionnalités, classes)](#prototype-fonctionnalites-classes)
+- [Conception](#conception)
+- [Diagramme de classes](#diagramme-de-classes)
+- [Maquettes](#maquettes)
+- [Réalisation](#realisation)
+- [Interfaces](#interfaces)
+- [Méthode agile 2TUP](#23-2tup)
+- [Conclusion](#conclusion)

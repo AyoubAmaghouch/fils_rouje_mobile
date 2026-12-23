@@ -1,28 +1,11 @@
-# Vision produit — Gestion de Freelances
+# Vision produit
 
-## 1. Vision
-Donner à l'administrateur un endroit unique et fiable pour gérer les
-freelances, leurs services et les commandes, sans tableur ni information perdue.
+Gestion de Freelances est une application d'administration destinée à centraliser les données des freelances, les catégories, les services proposés et les commandes.
 
-## 2. Point of View
-Nadia, administratrice, a besoin de retrouver et mettre à jour en quelques
-clics un profil, un service ou une commande, parce que les informations
-dispersées créent des erreurs et des retards.
+## Bénéfices
 
-## 3. Proposition de valeur
-Centraliser, organiser par catégorie, suivre les statuts, voir les chiffres
-clés dans un dashboard — avec des relations MySQL cohérentes.
-
-## 4. Hors vision du MVP
-Marketplace publique, paiement, messagerie, comptes client/freelance.
-
-## 5. Objectifs produit
-Profils à jour, services bien classés, commandes suivies, interface simple
-et responsive, données intègres.
-
-## 6. Indicateurs envisagés (à valider, non mesurés)
-Nombre de freelances/services/commandes, commandes par statut,
-temps de mise à jour d'un profil.
-
-## 7. Chaîne de confiance du produit
-Données validées → relations cohérentes → statuts à jour → décisions fiables.
+- Maintenir les profils des freelances.
+- Organiser les services par catégorie.
+- Suivre les commandes.
+- Afficher les informations dans un dashboard.
+- Garantir des relations cohérentes avec MySQL.
