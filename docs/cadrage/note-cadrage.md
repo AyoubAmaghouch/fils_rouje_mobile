@@ -1,46 +1,47 @@
-# Note de cadrage - Gestion de Freelances
+# Note de cadrage — Gestion de Freelances
 
-## 1. Présentation
+## 1. Problème
+Les profils des freelances, leurs services et les commandes sont dispersés
+(messages, tableurs, fichiers). Résultat : informations obsolètes, services
+mal classés et commandes difficiles à suivre.
 
-Gestion de Freelances est une application d'administration permettant de gérer les profils des freelances, les catégories de services, les services proposés et les commandes.
+## 2. Réponse apportée par le produit
+Un back-office Laravel/MySQL unique : dashboard, CRUD freelances, catégories et
+services, consultation des commandes et changement de statut.
 
-## 2. Objectifs
+## 3. Acteurs
+- **Administrateur** : seul utilisateur connecté du MVP.
+- **Freelance** : fournit ses informations, ne se connecte pas.
+- **Client** : à l'origine des commandes, pas d'espace dédié au MVP.
+- **Formateur / Product Owner** : valide le périmètre et les sprints.
 
-- Centraliser les informations des freelances.
-- Organiser les services par catégorie.
-- Suivre les services associés à chaque freelance.
-- Consulter et modifier les commandes.
-- Fournir une interface administrateur responsive.
+## 4. Périmètre du MVP
+### Inclus
+Dashboard et statistiques ; CRUD freelances, catégories, services ;
+commandes (lecture + statut) ; images et liens sociaux ; upload contrôlé.
+### Exclus du MVP
+Inscription publique, espace client/freelance, messagerie, paiement,
+marketplace publique, application mobile séparée.
 
-## 3. Périmètre inclus
-
-- Tableau de bord.
-- CRUD des freelances.
-- CRUD des catégories.
-- CRUD des services.
-- Gestion des statuts des commandes.
-- Upload sécurisé des images.
-
-## 4. Périmètre exclu
-
-- Inscription publique.
-- Paiement en ligne.
-- Messagerie.
-- Marketplace publique.
-- Application mobile séparée.
-
-## 5. Parties prenantes
-
-- Administrateur.
-- Freelances.
-- Formateur.
-- Développeurs.
+## 5. Modèle de données (résumé)
+4 tables : `freelance`, `categorie_service`, `service`, `commande`.
+Relations : freelance 1,N service ; catégorie 1,N service ;
+service 1,N commande.
 
 ## 6. Contraintes
+PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
+Laravel Sanctum, PHPUnit et Git ; interface responsive.
 
-- PHP 8 ou supérieur.
-- MySQL.
-- PDO.
-- HTML5, CSS3 et JavaScript.
-- Requêtes préparées.
-- Pas de framework PHP dans le Sprint 0.
+## 7. Planning prévisionnel
+6 sprints (voir README section 10 et `scrum/product-backlog.md`) :
+fondations, freelances/catégories, services, commandes/dashboard,
+recherche/sécurité, tests/polish.
+
+## 8. Risques et limites
+Code existant non encore poussé dans le dépôt ; suppression d'entités liées ;
+uploads non contrôlés ; statuts de commande à définir précisément avec le PO.
+
+## 9. Critère de sortie du Sprint 0
+Documentation complète et cohérente, maquette du dashboard présentable,
+backlog priorisé, environnement Laravel/MySQL opérationnel et code présent
+dans `src/`.

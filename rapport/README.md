@@ -1,20 +1,10 @@
-# Dossier du rapport (`rapport/`)
+# Dossier du Rapport de Projet (`rapport/`)
 
-Ce dossier contient le rapport technique et pédagogique du projet Gestion de Freelances.
+## 1. Organisation modulaire
+`chapitres/` (19 chapitres), dossiers thématiques (2TUP, SCRUM, cahier des charges, architecture, design thinking), `assets/` pour les diagrammes.
 
-## Organisation
+## 2. Compilation automatique
+`node concat-chapitres.js` assemble les chapitres dans `rapport.md`.
 
-- `chapitres/` : chapitres indépendants classés par ordre numérique.
-- `assets/` : illustrations et diagrammes.
-- `rapport.md` : rapport consolidé généré.
-- `skeleton.md` : plan de référence du rapport.
-
-## Compilation
-
-À partir de ce dossier, exécuter :
-
-```sh
-npm run build
-```
-
-Le script rassemble les fichiers Markdown de `chapitres/` dans `rapport.md`.
+## 3. Guide de rédaction
+Un chapitre = un fichier, titres en Markdown, diagrammes en Mermaid, état d'avancement honnête.

@@ -1,42 +1,11 @@
-# Justification de la stack technique - Gestion de Freelances
+# Outils Techniques du Projet (Stack Technique)
 
-## 1. Backend : PHP 8
+Voici chaque outil utilisé dans le projet et son rôle simple :
 
-PHP 8 est utilisé pour l'administration. Les opérations CRUD sont organisées dans des pages PHP simples et adaptées à un projet étudiant.
-
-## 2. Base de données : MySQL
-
-MySQL est utilisé pour stocker les freelances, catégories, services et commandes. Les clés primaires et étrangères assurent l'intégrité des relations.
-
-## 3. Accès aux données : PDO
-
-PDO permet une connexion sécurisée à MySQL. Toutes les données reçues des formulaires sont utilisées dans des requêtes préparées.
-
-## 4. Frontend : HTML5, CSS3 et JavaScript
-
-HTML5 structure les pages, CSS3 crée une interface responsive et JavaScript gère les interactions simples comme les confirmations de suppression.
-
-## 5. Modélisation
-
-Les relations du système sont représentées avec des diagrammes Mermaid ou UML :
-
-- Freelance 1,N Service.
-- Catégorie 1,N Service.
-- Service 1,N Commande.
-
-## 6. Qualité et sécurité
-
-- Validation des champs obligatoires.
-- Échappement des données affichées.
-- Requêtes préparées.
-- Vérification des images uploadées.
-- `php -l` pour vérifier la syntaxe PHP.
-- Confirmation avant suppression.
-
-## 7. Environnement
-
-- Windows ou XAMPP.
-- Apache.
-- PHP 8.
-- MySQL.
-- Git et GitHub.
+- **PHP 8.5 & Laravel 13 :** Le moteur côté serveur. Il reçoit les requêtes des utilisateurs, applique les règles du site et renvoie les pages HTML ou les réponses JSON.
+- **MySQL 8.0 :** La base de données. Elle sauvegarde les articles, les catégories, les tags et les comptes utilisateurs.
+- **Tailwind CSS v4 & Preline UI :** Le design du site. Ils permettent de mettre en page les écrans rapidement et de les adapter aux écrans d'ordinateur et de téléphone.
+- **Alpine.js :** Les petites interactions dans la page (menus, filtres, recherche rapide) sans recharger toute la page.
+- **Sécurité native Laravel & Sanctum :** La gestion de la connexion, des permissions (Policies, Gates, Enum `UserRole`) et des jetons d'API JSON.
+- **PHPUnit :** Les tests automatiques pour vérifier que le code fonctionne sans erreur.
+- **Git :** L'outil pour sauvegarder l'historique du code et travailler proprement par étapes.

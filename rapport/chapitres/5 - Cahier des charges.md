@@ -1,26 +1,9 @@
 # Cahier des charges
 
 ## Objectifs fonctionnels
-
-- Afficher les statistiques principales sur le dashboard.
-- Ajouter, consulter, modifier et supprimer les freelances.
-- Gérer les catégories de services.
-- Gérer les services et leurs liens vers les freelances et catégories.
-- Consulter les commandes et modifier leur statut.
-- Gérer les images et les liens sociaux des freelances.
+Dashboard et statistiques ; CRUD freelances, catégories et services ; consultation des commandes et modification des statuts ; images et liens sociaux.
 
 ## Contraintes techniques
-
-- PHP 8 ou supérieur, sans framework PHP.
-- MySQL avec accès PDO et requêtes préparées.
-- HTML5, CSS3 et JavaScript lorsque nécessaire.
-- Validation des formulaires et échappement des données affichées.
-- Upload d'images avec vérification du type et de la taille.
-- Interface d'administration responsive.
-
-## Hors périmètre
-
-- Espace client, inscription et connexion client.
-- Paiement en ligne.
-- Marketplace publique.
-- Messagerie instantanée.
+PHP 8.5, Laravel 13, MySQL 8.0, Tailwind CSS v4, Preline UI, Alpine.js,
+Laravel Sanctum, PHPUnit et Git. Hors MVP : inscription publique, paiement,
+messagerie, application mobile séparée.
