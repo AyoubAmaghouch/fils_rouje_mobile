@@ -1,49 +1,46 @@
-# Note de cadrage – Blog des Lauréats
+# Note de cadrage - Gestion de Freelances
 
-## 1. Présentation du projet et contexte institutionnel
+## 1. Présentation
 
-Solicode est un établissement de formation (EFP) spécialisé dans le développement Web et Mobile. Les anciens lauréats souhaitent partager leurs connaissances, leurs expériences et leurs conseils avec les nouveaux apprenants. Ce projet vise donc à créer une plateforme dédiée au partage des connaissances.
+Gestion de Freelances est une application d'administration permettant de gérer les profils des freelances, les catégories de services, les services proposés et les commandes.
 
-## 2. Objectifs stratégiques et SMART
+## 2. Objectifs
 
-Permettre aux enseignants, aux étudiants, aux anciens lauréats et aux recruteurs de rédiger et de consulter des articles sur le blog afin de faciliter le partage des connaissances et des expériences.
+- Centraliser les informations des freelances.
+- Organiser les services par catégorie.
+- Suivre les services associés à chaque freelance.
+- Consulter et modifier les commandes.
+- Fournir une interface administrateur responsive.
 
-## 3. Matrice de périmètre
+## 3. Périmètre inclus
 
-### In-Scope (Périmètre inclus)
-- Consultation des articles par catégorie.
-- Recherche d'articles.
-- Espace d'administration.
-- Authentification sécurisée.
-- Gestion des statuts de publication.
-- Profils des lauréats.
-- Application Mobile.
-- Espace dédié aux recruteurs.
+- Tableau de bord.
+- CRUD des freelances.
+- CRUD des catégories.
+- CRUD des services.
+- Gestion des statuts des commandes.
+- Upload sécurisé des images.
 
-### Out-of-Scope (Périmètre exclu)
-- Réseau social complexe.
+## 4. Périmètre exclu
+
+- Inscription publique.
 - Paiement en ligne.
-- Messagerie instantanée.
-- Publication de Stories.
+- Messagerie.
+- Marketplace publique.
+- Application mobile séparée.
 
-## 4. Parties prenantes (Stakeholders)
+## 5. Parties prenantes
 
-- Product Owner (Groupe 1).
+- Administrateur.
+- Freelances.
+- Formateur.
 - Développeurs.
-- Formateur référent (Lead Teacher).
-- Visiteurs publics.
-- Étudiants.
-- Responsable de l'administration.
-- Recruteurs.
 
-## 5. Risques identifiés et stratégies d'atténuation
+## 6. Contraintes
 
-| Risques identifiés | Stratégies d'atténuation |
-|---|---|
-| Indisponibilité des contenus. | Encourager les lauréats à partager leurs articles. |
-| Non-respect des délais des sprints. | Organiser les tâches et suivre régulièrement leur avancement. |
-
-## 6. Contraintes d'Accessibilité & Ergonomie
-- Contraste visuel : Respect strict des règles de contraste (normes WCAG niveau AA).
-- Mobile-first : Ergonomie assurant une lisibilité et navigation exemplaires sur smartphones.
-- Sémantique : Balisage HTML5 sémantique garantissant le bon fonctionnement des lecteurs d'écran.
+- PHP 8 ou supérieur.
+- MySQL.
+- PDO.
+- HTML5, CSS3 et JavaScript.
+- Requêtes préparées.
+- Pas de framework PHP dans le Sprint 0.

@@ -1,6 +1,6 @@
 # Design thinking
 
-Ainsi, l'adoption de Scrum permet d'assurer une organisation progressive du travail autour du Blog des Lauréats. La collaboration, les revues de sprint et les ajustements réguliers servent à maintenir l'application alignée avec les besoins de ses utilisateurs.
+Ainsi, l'adoption de Scrum permet d'assurer une organisation progressive du travail autour du Gestion de Freelances. La collaboration, les revues de sprint et les ajustements réguliers servent à maintenir l'application alignée avec les besoins de ses utilisateurs.
 
 ## Design thinking
 

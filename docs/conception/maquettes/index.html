@@ -1,252 +1,41 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog des Lauréats — Maquette Interactive (Sprint 0)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' }
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin - Gestion de Freelances</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #1f2937; }
+    aside { position: fixed; inset: 0 auto 0 0; width: 220px; padding: 24px 16px; background: #17202a; color: white; }
+    aside a { display: block; margin: 8px 0; padding: 10px 12px; color: white; text-decoration: none; border-radius: 6px; }
+    main { margin-left: 220px; padding: 32px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { padding: 20px; border-radius: 10px; background: white; box-shadow: 0 2px 12px #0001; }
+    @media (max-width: 720px) {
+      aside { position: static; width: auto; }
+      main { margin: 0; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
 </head>
-<body class="bg-[#FAF7F2] dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col"
-      x-data="{
-        activeCategory: 'all',
-        activeLevel: 'all',
-        searchQuery: '',
-        mobileMenuOpen: false,
-        modalOpen: false,
-        selectedArticle: null,
-        dark: false,
-        articles: [
-          { id: 1, title: 'Réussir son premier test technique : préparer les questions et structurer ses réponses', category: 'carriere', categoryLabel: 'Carrière & Tests techniques', catText: 'text-orange-700 dark:text-orange-400', level: 'Débutant', colorBlock: 'bg-orange-600', excerpt: 'Exemple : comment préparer un test technique pas à pas, avec des questions simples et des réponses courtes et structurées.', author: 'Zindine', authorRole: 'Exemple — Lauréat', readTime: '4 min de lecture', date: 'Exemple — 13 novembre 2026', content: 'Exemple de contenu : un test technique se prépare en trois temps. D\u2019abord, relire les bases du langage. Ensuite, s\u2019entraîner sur des exercices courts. Enfin, expliquer chaque choix à voix haute, avec des phrases simples. Ce texte est un exemple écrit pour tester la maquette, pas un article publié.' },
-          { id: 2, title: 'Structurer un article : titre, image et sections claires', category: 'organisation', categoryLabel: 'Organisation & Méthodologie', catText: 'text-rose-700 dark:text-rose-400', level: 'Débutant', colorBlock: 'bg-rose-600', excerpt: 'Exemple : un article clair commence par un titre précis, une image et des sections courtes, pour comprendre le contenu sans effort.', author: 'Mariam', authorRole: 'Exemple — Lauréat', readTime: '3 min de lecture', date: 'Exemple — 13 novembre 2026', content: 'Exemple de contenu : une structure claire aide le lecteur. Le titre annonce le sujet. L\u2019image illustre l\u2019idée principale. Les sections courtes séparent les étapes. Les descriptions restent courtes, comme demandé dans les interviews du 13/11/2026.' },
-          { id: 3, title: 'Laravel : organiser ses articles par catégorie et par niveau', category: 'laravel', categoryLabel: 'Laravel & Développement', catText: 'text-teal-700 dark:text-teal-400', level: 'Intermédiaire', colorBlock: 'bg-teal-700', excerpt: 'Exemple : classer les articles par catégorie et par niveau pour trouver vite ceux qui correspondent à son niveau.', author: 'Amzian', authorRole: 'Exemple — Lauréat', readTime: '5 min de lecture', date: 'Exemple — 13 novembre 2026', content: 'Exemple de contenu : les niveaux aident à choisir. Un débutant commence par les bases, en langue simple. Un lecteur intermédiaire cherche des exemples concrets. Les catégories et les niveaux peuvent se combiner dans le même filtre.' },
-          { id: 4, title: 'Retrouver un ancien article : historique et organisation', category: 'organisation', categoryLabel: 'Organisation & Méthodologie', catText: 'text-rose-700 dark:text-rose-400', level: 'Débutant', colorBlock: 'bg-rose-600', excerpt: 'Exemple : retrouver une ancienne publication grâce à l\u2019historique et à une organisation claire des articles.', author: 'Siham', authorRole: 'Exemple — Lauréat', readTime: '3 min de lecture', date: 'Exemple — 13 novembre 2026', content: 'Exemple de contenu : sans historique, les anciens articles se perdent. Un historique clair montre les publications par date. L\u2019organisation par catégorie aide aussi à retrouver un sujet déjà lu.' },
-          { id: 5, title: 'Des articles courts en langue simple pour débutants', category: 'laravel', categoryLabel: 'Laravel & Développement', catText: 'text-teal-700 dark:text-teal-400', level: 'Débutant', colorBlock: 'bg-teal-700', excerpt: 'Exemple : écrire court, avec des phrases simples et des descriptions courtes, pour que les débutants comprennent sans effort.', author: 'Mouad', authorRole: 'Exemple — Lauréat', readTime: '4 min de lecture', date: 'Exemple — 13 novembre 2026', content: 'Exemple de contenu : une langue simple n\u2019est pas une langue pauvre. Elle dit l\u2019essentiel en peu de mots. Les paragraphes courts et les exemples concrets rendent la lecture plus facile pour les débutants.' },
-          { id: 6, title: 'Filtrer les articles par vues : voir les plus lus', category: 'insertion', categoryLabel: 'Insertion & Parcours', catText: 'text-lime-700 dark:text-lime-400', level: 'Intermédiaire', colorBlock: 'bg-lime-700', excerpt: 'Exemple : trier les articles par nombre de vues pour voir d\u2019abord les plus lus par les autres lecteurs.', author: 'Rajae', authorRole: 'Exemple — Lauréat', readTime: '3 min de lecture', date: 'Exemple — 13 novembre 2026', content: 'Exemple de contenu : le nombre de vues est un signal simple. Il montre quels articles ont intéressé le plus de lecteurs. Il ne remplace pas la qualité, mais il aide à choisir par où commencer.' }
-        ],
-        filteredArticles() {
-          return this.articles.filter(article => {
-            const matchesCat = (this.activeCategory === 'all' || article.category === this.activeCategory);
-            const matchesLevel = (this.activeLevel === 'all' || article.level === this.activeLevel);
-            const q = this.searchQuery.toLowerCase();
-            const matchesQuery = this.searchQuery === '' || article.title.toLowerCase().includes(q) || article.excerpt.toLowerCase().includes(q);
-            return matchesCat && matchesLevel && matchesQuery;
-          });
-        },
-        openArticle(article) { this.selectedArticle = article; this.modalOpen = true; }
-      }">
-
-  <!-- Bandeau maquette -->
-  <div class="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-100 text-xs font-semibold text-center px-4 py-2">
-    Maquette — contenu d'exemple, pas des articles publiés. Les auteurs sont des prénoms issus des interviews du 13/11/2026, utilisés comme exemples.
-  </div>
-
-  <!-- Zone 1 : Navbar -->
-  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 dark:bg-stone-900/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-none bg-teal-700 flex items-center justify-center text-white font-serif font-bold text-xl">B</div>
-          <div>
-            <a href="#" class="font-serif text-lg font-bold text-stone-900 dark:text-white hover:text-teal-700 transition">Blog des Lauréats</a>
-            <p class="text-xs text-stone-500 dark:text-stone-400 hidden sm:block">Communauté Solicode Tanger</p>
-          </div>
-        </div>
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-300">
-          <a href="#" class="text-teal-700 dark:text-teal-400 font-semibold">Accueil</a>
-          <a href="#articles-section" class="hover:text-teal-700 transition">Articles</a>
-          <a href="#apropos" class="hover:text-teal-700 transition">À propos</a>
-        </nav>
-        <div class="hidden sm:flex items-center gap-3">
-          <button @click="dark = !dark; document.documentElement.classList.toggle('dark', dark)" type="button" aria-label="Basculer le mode sombre" class="px-3 py-1.5 border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 text-xs font-medium rounded-md hover:bg-stone-100 dark:hover:bg-stone-700 transition focus:outline-none focus:ring-2 focus:ring-teal-600">Mode sombre</button>
-          <a href="#" class="inline-flex items-center px-4 py-2 bg-orange-600 text-white text-xs font-semibold uppercase tracking-wide rounded-none hover:bg-orange-700 transition">Espace Lauréat</a>
-        </div>
-        <div class="flex md:hidden items-center gap-2">
-          <button @click="dark = !dark; document.documentElement.classList.toggle('dark', dark)" type="button" aria-label="Basculer le mode sombre" class="p-2 rounded-md text-stone-500 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">Sombre</button>
-          <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" aria-label="Menu principal" class="p-2 rounded-md text-stone-500 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path><path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div x-show="mobileMenuOpen" x-transition class="md:hidden border-b border-stone-200 dark:border-stone-700 bg-[#FAF7F2] dark:bg-stone-900 px-4 pt-2 pb-4 space-y-3">
-      <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-teal-700 bg-teal-50 dark:bg-teal-900">Accueil</a>
-      <a href="#articles-section" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800">Articles</a>
-      <a href="#apropos" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800">À propos</a>
-      <a href="#" class="block w-full text-center px-4 py-2 bg-orange-600 text-white font-semibold rounded-none text-sm uppercase tracking-wide">Espace Lauréat</a>
-    </div>
-  </header>
-
-  <!-- Zone 2 : Hero -->
-  <section class="border-b border-stone-200 dark:border-stone-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-      <div class="text-left">
-        <p class="text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400">Solicode Tanger — Communauté des lauréats</p>
-        <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-stone-900 dark:text-white leading-tight">
-          L'expérience du terrain, racontée par nos lauréats
-        </h1>
-        <p class="mt-4 text-base text-stone-600 dark:text-stone-300 max-w-xl">
-          Des articles courts, avec images, organisés par catégories et par niveaux, dans une langue simple pour débutants.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-6">
-          <a href="#articles-section" class="px-6 py-3 bg-orange-600 text-white text-sm font-semibold uppercase tracking-wide rounded-md hover:bg-orange-700 transition">Explorer les articles</a>
-          <a href="#apropos" class="text-sm font-semibold text-teal-700 dark:text-teal-400 underline underline-offset-4 hover:text-teal-800">Découvrir la démarche</a>
-        </div>
-      </div>
-      <aside class="border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 rounded-md p-6">
-        <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Comment ça marche</h2>
-        <ol class="mt-4 space-y-4">
-          <li class="flex gap-3">
-            <span class="w-8 h-8 shrink-0 rounded-none bg-teal-700 text-white flex items-center justify-center text-sm font-bold">1</span>
-            <div><p class="text-sm font-semibold text-stone-900 dark:text-white">Explorer</p><p class="text-xs text-stone-600 dark:text-stone-300">Filtrer les articles par catégorie et par niveau, ou rechercher par mot-clé.</p></div>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-8 h-8 shrink-0 rounded-none bg-teal-700 text-white flex items-center justify-center text-sm font-bold">2</span>
-            <div><p class="text-sm font-semibold text-stone-900 dark:text-white">Lire</p><p class="text-xs text-stone-600 dark:text-stone-300">Ouvrir un article et le lire en entier, avec une structure claire.</p></div>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-8 h-8 shrink-0 rounded-none bg-teal-700 text-white flex items-center justify-center text-sm font-bold">3</span>
-            <div><p class="text-sm font-semibold text-stone-900 dark:text-white">Partager son expérience</p><p class="text-xs text-stone-600 dark:text-stone-300">Rédiger un article, le soumettre à modération, puis le retrouver une fois validé.</p></div>
-          </li>
-        </ol>
-        <p class="mt-5 pt-4 border-t border-stone-200 dark:border-stone-700 text-xs text-stone-500 dark:text-stone-400">Objectifs de la note de cadrage : au moins 50 articles au premier trimestre, chargement inférieur à 300 ms, interface 100 % responsive. Ce sont des objectifs, pas des résultats.</p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Zone 3 : Recherche et filtres -->
-  <section id="articles-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 w-full">
-    <h2 class="font-serif text-2xl font-bold text-stone-900 dark:text-white">Derniers articles publiés</h2>
-    <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Filtrer par catégorie et par niveau, ou rechercher par mot-clé — contenu d'exemple</p>
-    <div class="relative w-full mt-5">
-      <input type="text" x-model="searchQuery" placeholder="Rechercher un article par titre ou mot-clé..." aria-label="Rechercher un article" class="w-full pl-10 pr-3 py-3 text-sm bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-600 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 transition">
-      <svg class="w-5 h-5 absolute left-3 top-3.5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-    </div>
-    <div class="flex flex-wrap items-center gap-1 mt-6 border-b border-stone-200 dark:border-stone-700 overflow-x-auto" role="group" aria-label="Filtrer par catégorie">
-      <button @click="activeCategory = 'all'" :class="activeCategory === 'all' ? 'text-teal-700 dark:text-teal-400 border-teal-700' : 'text-stone-500 dark:text-stone-400 border-transparent hover:text-stone-800 dark:hover:text-stone-200'" class="px-3 py-2 border-b-2 text-xs font-semibold uppercase tracking-wide transition whitespace-nowrap">Tous (<span x-text="articles.length"></span>)</button>
-      <button @click="activeCategory = 'carriere'" :class="activeCategory === 'carriere' ? 'text-teal-700 dark:text-teal-400 border-teal-700' : 'text-stone-500 dark:text-stone-400 border-transparent hover:text-stone-800 dark:hover:text-stone-200'" class="px-3 py-2 border-b-2 text-xs font-semibold uppercase tracking-wide transition whitespace-nowrap">Carrière &amp; Tests techniques</button>
-      <button @click="activeCategory = 'laravel'" :class="activeCategory === 'laravel' ? 'text-teal-700 dark:text-teal-400 border-teal-700' : 'text-stone-500 dark:text-stone-400 border-transparent hover:text-stone-800 dark:hover:text-stone-200'" class="px-3 py-2 border-b-2 text-xs font-semibold uppercase tracking-wide transition whitespace-nowrap">Laravel &amp; Développement</button>
-      <button @click="activeCategory = 'organisation'" :class="activeCategory === 'organisation' ? 'text-teal-700 dark:text-teal-400 border-teal-700' : 'text-stone-500 dark:text-stone-400 border-transparent hover:text-stone-800 dark:hover:text-stone-200'" class="px-3 py-2 border-b-2 text-xs font-semibold uppercase tracking-wide transition whitespace-nowrap">Organisation &amp; Méthodologie</button>
-      <button @click="activeCategory = 'insertion'" :class="activeCategory === 'insertion' ? 'text-teal-700 dark:text-teal-400 border-teal-700' : 'text-stone-500 dark:text-stone-400 border-transparent hover:text-stone-800 dark:hover:text-stone-200'" class="px-3 py-2 border-b-2 text-xs font-semibold uppercase tracking-wide transition whitespace-nowrap">Insertion &amp; Parcours</button>
-    </div>
-    <div class="flex flex-wrap items-center gap-3 mt-4" role="group" aria-label="Filtrer par niveau">
-      <span class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">Niveau :</span>
-      <div class="flex flex-wrap border border-stone-300 dark:border-stone-600 rounded-md overflow-hidden w-fit max-w-full">
-        <button @click="activeLevel = 'all'" :class="activeLevel === 'all' ? 'bg-teal-700 text-white' : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700'" class="px-3 py-1.5 text-xs font-semibold transition">Tous les niveaux</button>
-        <button @click="activeLevel = 'Débutant'" :class="activeLevel === 'Débutant' ? 'bg-teal-700 text-white' : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700'" class="px-3 py-1.5 text-xs font-semibold transition border-l border-stone-300 dark:border-stone-600">Débutant</button>
-        <button @click="activeLevel = 'Intermédiaire'" :class="activeLevel === 'Intermédiaire' ? 'bg-teal-700 text-white' : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700'" class="px-3 py-1.5 text-xs font-semibold transition border-l border-stone-300 dark:border-stone-600">Intermédiaire</button>
-        <button @click="activeLevel = 'Avancé'" :class="activeLevel === 'Avancé' ? 'bg-teal-700 text-white' : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700'" class="px-3 py-1.5 text-xs font-semibold transition border-l border-stone-300 dark:border-stone-600">Avancé</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Zone 4 : Grille -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" x-show="filteredArticles().length > 0">
-      <template x-for="article in filteredArticles()" :key="article.id">
-        <article class="flex flex-col sm:flex-row bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-md overflow-hidden shadow-sm hover:shadow-md transition duration-200 cursor-pointer" @click="openArticle(article)">
-          <div class="w-full sm:w-32 lg:w-40 shrink-0 flex flex-row sm:flex-col items-center sm:items-start justify-between gap-2 p-4 text-white" :class="article.colorBlock">
-            <span class="font-serif text-3xl font-bold" x-text="'0' + article.id"></span>
-            <span class="text-xs font-semibold uppercase tracking-wide leading-snug" x-text="article.categoryLabel"></span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
-                <span class="font-semibold uppercase tracking-wide" :class="article.catText" x-text="article.categoryLabel"></span>
-                <span class="text-stone-400">•</span>
-                <span class="font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400" x-text="article.level"></span>
-                <span class="text-stone-400 font-medium" x-text="article.readTime"></span>
-              </div>
-              <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-white leading-snug" x-text="article.title"></h3>
-              <p class="mt-2 text-sm text-stone-600 dark:text-stone-300 leading-relaxed" x-text="article.excerpt"></p>
-            </div>
-            <div class="pt-4 mt-4 border-t border-stone-100 dark:border-stone-700 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 shrink-0 rounded-none bg-teal-700 text-white flex items-center justify-center text-xs font-bold" x-text="article.author.charAt(0)"></div>
-                <div class="min-w-0">
-                  <p class="text-xs font-semibold text-stone-900 dark:text-white truncate" x-text="article.author + ' — ' + article.authorRole"></p>
-                  <p class="text-xs text-stone-400" x-text="article.date"></p>
-                </div>
-              </div>
-              <span class="text-lg font-bold text-orange-600 shrink-0" aria-hidden="true">→</span>
-            </div>
-          </div>
-        </article>
-      </template>
-    </div>
-    <div x-show="filteredArticles().length === 0" class="text-center py-16 bg-white dark:bg-stone-800 rounded-md border border-stone-200 dark:border-stone-700 max-w-md mx-auto my-6 p-8">
-      <h3 class="text-sm font-bold text-stone-900 dark:text-white">Aucun article trouvé</h3>
-      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Aucun contenu d'exemple ne correspond à vos filtres de recherche.</p>
-      <button @click="activeCategory = 'all'; activeLevel = 'all'; searchQuery = ''" class="mt-4 px-4 py-2 bg-orange-600 text-white text-xs font-semibold uppercase tracking-wide rounded-md hover:bg-orange-700 transition">Réinitialiser les filtres</button>
-    </div>
+<body>
+  <aside>
+    <h2>Freelances</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Freelances</a>
+    <a href="#">Catégories</a>
+    <a href="#">Services</a>
+    <a href="#">Commandes</a>
+  </aside>
+  <main>
+    <h1>Dashboard</h1>
+    <section class="stats">
+      <article class="card"><h3>Freelances</h3><strong>Nombre</strong></article>
+      <article class="card"><h3>Catégories</h3><strong>Nombre</strong></article>
+      <article class="card"><h3>Services</h3><strong>Nombre</strong></article>
+      <article class="card"><h3>Commandes</h3><strong>Nombre</strong></article>
+    </section>
   </main>
-
-  <!-- Zone 5 : Modale -->
-  <div x-show="modalOpen" x-transition.opacity class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;">
-    <div class="bg-white dark:bg-stone-800 rounded-md border-l-4 border-teal-700 max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto" @click.away="modalOpen = false">
-      <button @click="modalOpen = false" aria-label="Fermer la lecture" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 p-1 rounded-md">Fermer</button>
-      <template x-if="selectedArticle">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wide mb-3 block" :class="selectedArticle.catText" x-text="selectedArticle.categoryLabel"></span>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white" x-text="selectedArticle.title"></h2>
-          <div class="flex flex-wrap items-center gap-3 my-4 pb-4 border-b border-stone-100 dark:border-stone-700">
-            <div class="w-10 h-10 rounded-none bg-teal-700 text-white flex items-center justify-center text-sm font-bold" x-text="selectedArticle.author.charAt(0)"></div>
-            <div>
-              <p class="text-xs font-bold text-stone-900 dark:text-white" x-text="selectedArticle.author"></p>
-              <p class="text-xs text-stone-500 dark:text-stone-400" x-text="selectedArticle.authorRole"></p>
-            </div>
-            <span class="ml-auto text-xs text-stone-400" x-text="selectedArticle.date"></span>
-          </div>
-          <p class="text-sm font-medium text-stone-800 dark:text-stone-200 bg-stone-100 dark:bg-stone-700 p-4 rounded-md" x-text="selectedArticle.excerpt"></p>
-          <p class="mt-4 text-sm text-stone-700 dark:text-stone-300 leading-relaxed" x-text="selectedArticle.content"></p>
-          <div class="mt-8 pt-4 border-t border-stone-100 dark:border-stone-700 flex items-center justify-between">
-            <span class="text-xs text-stone-400" x-text="selectedArticle.readTime"></span>
-            <button @click="modalOpen = false" class="px-4 py-2 bg-stone-100 dark:bg-stone-700 hover:bg-stone-200 dark:hover:bg-stone-600 text-stone-700 dark:text-stone-200 text-xs font-semibold rounded-md transition">Fermer la lecture</button>
-          </div>
-        </div>
-      </template>
-    </div>
-  </div>
-
-  <!-- Zone 6 : Footer -->
-  <footer id="apropos" class="bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 py-12 border-t-4 border-teal-700 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-200 dark:border-stone-700">
-        <div>
-          <p class="text-stone-900 dark:text-white font-serif font-bold text-sm mb-3">La démarche</p>
-          <ol class="space-y-2">
-            <li>1 — Explorer les articles par catégorie et par niveau.</li>
-            <li>2 — Lire un article complet, avec une structure claire.</li>
-            <li>3 — Partager son expérience en rédigeant un article.</li>
-          </ol>
-          <p class="mt-3 text-stone-500 dark:text-stone-400 leading-relaxed">Maquette de Sprint 0 : contenu d'exemple uniquement.</p>
-        </div>
-        <div>
-          <p class="text-stone-900 dark:text-white font-serif font-bold text-sm mb-3">Thématiques de la maquette</p>
-          <ul class="space-y-2">
-            <li>Carrière &amp; Tests techniques</li>
-            <li>Laravel &amp; Développement</li>
-            <li>Organisation &amp; Méthodologie</li>
-            <li>Insertion &amp; Parcours</li>
-          </ul>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 text-stone-900 dark:text-white font-serif font-bold text-sm mb-3">
-            <span class="w-6 h-6 rounded-none bg-teal-700 text-white flex items-center justify-center text-xs">BL</span>
-            Blog des Lauréats
-          </div>
-          <p class="text-stone-500 dark:text-stone-400 leading-relaxed">Projet réalisé selon les méthodes agiles Scrum à Solicode Tanger.</p>
-          <p class="mt-2 text-stone-500 dark:text-stone-400">Encadrant référent : ESSARRAJ Fouad</p>
-        </div>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-stone-500 dark:text-stone-400 text-xs">
-        <p>© 2026 Blog des Lauréats — Maquette Sprint 0.</p>
-        <p class="mt-2 sm:mt-0">Maquette HTML conforme Tailwind CSS et style Preline UI.</p>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>

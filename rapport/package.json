@@ -1,16 +1,7 @@
 {
-  "name": "rapport-blog-laureats",
-  "version": "1.0.0",
-  "description": "Compilation modulaire du rapport de projet pour le Blog des laureats",
-  "main": "concat-chapitres.js",
+  "name": "gestion-freelances-rapport",
+  "private": true,
   "scripts": {
     "build": "node concat-chapitres.js"
-  },
-  "keywords": [
-    "solicode",
-    "rapport",
-    "markdown"
-  ],
-  "author": "Solicode Tanger",
-  "license": "ISC"
+  }
 }
